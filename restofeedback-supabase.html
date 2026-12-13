@@ -44,7 +44,23 @@
 </form>
 </section>
   <section id="dashboard" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · MANAGEMENT</div><h1>Rəylərin idarə edilməsi</h1><div id="staffEmail"></div></section><section class="card"><div class="split"><h2>Rəylər</h2><button class="btn secondary" id="logout">Çıxış</button></div><div class="tabs"><button class="btn secondary active" data-filter="all">Hamısı</button><button class="btn secondary" data-filter="pending">Yoxlanılmalıdır</button><button class="btn secondary" data-filter="approved">Təsdiqlənib</button><button class="btn secondary" data-filter="rejected">Rədd edilib</button></div><div id="list" class="muted">Yüklənir...</div></section></section>
-<footer class="small" style="text-align:center;padding:16px">RestoFeedback · Hər rəy daha yaxşı xidmət üçün</footer></main>
+<section id="ownerDashboard" class="hidden">
+  <section class="hero">
+    <div class="eyebrow">RESTOFEEDBACK · OWNER</div>
+    <h1>Platforma idarəetməsi</h1>
+    <div>Platforma sahibinin idarəetmə paneli</div>
+  </section>
+  <section class="card">
+    <h2>Restoranların idarə edilməsi</h2>
+    <div id="ownerRestaurantList">Yüklənir...</div>
+  </section>
+  <section class="card">
+    <h2>Platforma statistikası</h2>
+    <div id="ownerStats">Statistika yüklənir...</div>
+  </section>
+  <button class="btn secondary" id="ownerLogout">Çıxış</button>
+</section>
+ <footer class="small" style="text-align:center;padding:16px">RestoFeedback · Hər rəy daha yaxşı xidmət üçün</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 // Add only the Supabase Project URL and publishable key here. Never put a secret/service_role key in browser code.
 const SUPABASE_URL='https://ubppvzekfllgngohglem.supabase.co';
