@@ -16,7 +16,21 @@
 <button class="btn full" type="submit">Rəyi göndər</button><div class="ok" id="submitOk">Rəyiniz göndərildi. Təşəkkür edirik!</div><div class="err" id="submitErr"></div>
 </form></section>
 <section id="login" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · STAFF ACCESS</div><h1>Menecer girişi</h1><div>Yalnız səlahiyyətli restoran əməkdaşları üçün.</div></section><form class="card" id="loginForm"><div class="field"><label for="email">E-poçt</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">Şifrə</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn full">Daxil ol</button><div class="err" id="loginErr"></div></form></section>
-<section id="dashboard" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · MANAGEMENT</div><h1>Rəylərin idarə edilməsi</h1><div id="staffEmail"></div></section><section class="card"><div class="split"><h2>Rəylər</h2><button class="btn secondary" id="logout">Çıxış</button></div><div class="tabs"><button class="btn secondary active" data-filter="all">Hamısı</button><button class="btn secondary" data-filter="pending">Yoxlanılmalıdır</button><button class="btn secondary" data-filter="approved">Təsdiqlənib</button><button class="btn secondary" data-filter="rejected">Rədd edilib</button></div><div id="list" class="muted">Yüklənir...</div></section></section>
+<section id="reset" class="hidden">
+<section class="hero">
+<h2>Yeni şifrə təyin edin</h2>
+</section>
+<form class="card" id="resetForm">
+<div class="field">
+<label>Yeni şifrə</label>
+<input id="newPassword" type="password" minlength="8" required>
+</div>
+<button class="btn full" type="submit">Şifrəni yenilə</button>
+<div class="ok" id="resetOk"></div>
+<div class="err" id="resetErr"></div>
+</form>
+</section>
+  <section id="dashboard" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · MANAGEMENT</div><h1>Rəylərin idarə edilməsi</h1><div id="staffEmail"></div></section><section class="card"><div class="split"><h2>Rəylər</h2><button class="btn secondary" id="logout">Çıxış</button></div><div class="tabs"><button class="btn secondary active" data-filter="all">Hamısı</button><button class="btn secondary" data-filter="pending">Yoxlanılmalıdır</button><button class="btn secondary" data-filter="approved">Təsdiqlənib</button><button class="btn secondary" data-filter="rejected">Rədd edilib</button></div><div id="list" class="muted">Yüklənir...</div></section></section>
 <footer class="small" style="text-align:center;padding:16px">RestoFeedback · Hər rəy daha yaxşı xidmət üçün</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 // Add only the Supabase Project URL and publishable key here. Never put a secret/service_role key in browser code.
@@ -25,7 +39,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Q9S5k5uj0VWcNO4GcQpVMA_F9bw4xcA';
 const RESTAURANT_SLUG='cidir-duzu-baku';
 let db=null, restaurantId=null, currentFilter='all';
 const $=id=>document.getElementById(id);
-function show(id){['customer','login','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function show(id){['customer','login','dashboard','reset'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function err(id,msg){$(id).textContent=msg;$(id).style.display='block'}
 function clear(id){$(id).style.display='none';$(id).textContent=''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -35,4 +49,38 @@ $('feedbackForm').addEventListener('submit',async e=>{e.preventDefault();clear('
 $('managerBtn').onclick=()=>{show('login');init()};$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginErr');try{if(!db)init();const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const {data:p,error:pe}=await db.from('profiles').select('role,restaurant_id').eq('id',data.user.id).single();if(pe)throw pe;if(!['platform_admin','restaurant_manager','restaurant_admin'].includes(p.role))throw new Error('Bu hesabın menecer panelinə giriş icazəsi yoxdur.');if(p.role!=='platform_admin'&&p.restaurant_id!==restaurantId){await getRestaurant();if(p.restaurant_id!==restaurantId)throw new Error('Bu hesab Cıdır düzü restoranına bağlı deyil.')} $('staffEmail').textContent=data.user.email;show('dashboard');await loadFeedback()}catch(ex){err('loginErr',ex.message||'Giriş alınmadı.')}});
 async function loadFeedback(){ $('list').textContent='Yüklənir...';let q=db.from('feedback').select('id,kind,message,customer_name,customer_phone,visibility,moderation_status,status,created_at').order('created_at',{ascending:false});if(currentFilter!=='all')q=q.eq('moderation_status',currentFilter);const {data,error}=await q;if(error){$('list').textContent='Rəyləri yükləmək mümkün olmadı: '+error.message;return}if(!data.length){$('list').textContent='Bu bölmədə rəy yoxdur.';return}$('list').innerHTML=data.map(x=>`<article class="item"><div class="split"><b>${esc(x.kind)} · ${esc(x.customer_name||'Anonim')}</b><span class="tag">${esc(x.moderation_status)}</span></div><div class="small">${new Date(x.created_at).toLocaleString('az-AZ')} · ${esc(x.visibility)} ${x.customer_phone?'· '+esc(x.customer_phone):''}</div><p>${esc(x.message)}</p>${x.moderation_status==='pending'?`<div class="right"><button class="btn" data-id="${x.id}" data-status="approved">Təsdiqlə</button><button class="btn secondary" data-id="${x.id}" data-status="rejected">Rədd et</button></div>`:''}</article>`).join('');$('list').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{const {error}=await db.from('feedback').update({moderation_status:b.dataset.status}).eq('id',b.dataset.id);if(error)alert(error.message);else loadFeedback()})}
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});$('logout').onclick=async()=>{await db.auth.signOut();show('customer')};
+
+init();
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY' && session) {
+    show('reset');
+  }
+});
+
+$('resetForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  clear('resetErr');
+  $('resetOk').style.display = 'none';
+
+  try {
+    if (!db) init();
+
+    const password = $('newPassword').value;
+
+    const { error } = await db.auth.updateUser({
+      password: password
+    });
+
+    if (error) throw error;
+
+    $('resetOk').textContent = 'Şifrəniz uğurla yeniləndi!';
+    $('resetOk').style.display = 'block';
+    $('resetForm').reset();
+
+  } catch (ex) {
+    err('resetErr', ex.message || 'Xəta baş verdi.');
+  }
+});
+  
 </script></body></html>
