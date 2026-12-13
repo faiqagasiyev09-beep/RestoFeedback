@@ -192,7 +192,7 @@ $('resetForm').addEventListener('submit', async e => {
     });
 
     if (error) throw error;
-
+ await loadPublicReviews(); 
     $('resetOk').textContent = 'Şifrəniz uğurla yeniləndi!';
     $('resetOk').style.display = 'block';
     $('resetForm').reset();
