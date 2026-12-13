@@ -77,8 +77,8 @@ init();
       .from('feedback')
       .select('kind,message,customer_name,created_at')
       .eq('restaurant_id',restaurantId)
-      .eq('moderation_status','approved')
-      .eq('visibility','Açıq')
+    .or('moderation_status.eq.approved,kind.eq.Təşəkkür')
+.eq('visibility','Açıq')
       .order('created_at',{ascending:false});
 
     if(error) throw error;
