@@ -57,6 +57,43 @@ async function loadFeedback(){ $('list').textContent='Yüklənir...';let q=db.fr
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});$('logout').onclick=async()=>{await db.auth.signOut();show('customer')};
 
 init();
+ async function loadPublicReviews(){
+  const list = $('publicReviewList');
+  try {
+    if (!db) init();
+    if (!restaurantId) await getRestaurant();
+
+    const {data,error} = await db
+      .from('feedback')
+      .select('kind,message,customer_name,created_at')
+      .eq('restaurant_id',restaurantId)
+      .eq('moderation_status','approved')
+      .eq('visibility','Açıq')
+      .order('created_at',{ascending:false});
+
+    if(error) throw error;
+
+    if(!data.length){
+      list.textContent='Hələ açıq təsdiqlənmiş rəy yoxdur.';
+      return;
+    }
+
+    list.innerHTML=data.map(x=>`
+      <article class="item">
+        <b>${esc(x.kind)} · ${esc(x.customer_name || 'Anonim')}</b>
+        <p>${esc(x.message)}</p>
+        <div class="small">
+          ${new Date(x.created_at).toLocaleDateString('az-AZ')}
+        </div>
+      </article>
+    `).join('');
+
+  } catch(error) {
+    list.textContent='Rəyləri yükləmək mümkün olmadı: '+error.message;
+  }
+}
+
+loadPublicReviews();
 $('forgotPassword').addEventListener('click', async () => {
   const email = $('email').value.trim();
 
