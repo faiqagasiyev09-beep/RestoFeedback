@@ -89,7 +89,7 @@ init();
     }
 
     list.innerHTML=data.map(x=>`
-      <article class="item">
+     <article class="item" data-feedback-id="${x.id}">
         <b>${esc(x.kind)} · ${esc(x.customer_name || 'Anonim')}</b>
         <p>${esc(x.message)}</p>
         <div class="small">
