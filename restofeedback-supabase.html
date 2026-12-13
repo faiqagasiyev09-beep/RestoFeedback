@@ -92,6 +92,10 @@ init();
      <article class="item" data-feedback-id="${x.id}">
         <b>${esc(x.kind)} · ${esc(x.customer_name || 'Anonim')}</b>
         <p>${esc(x.message)}</p>
+        <div class="vote-actions">
+  <button type="button" data-vote="1">👍 Bəyən</button>
+  <button type="button" data-vote="-1">👎 Bəyənmədim</button>
+</div>
         <div class="small">
           ${new Date(x.created_at).toLocaleDateString('az-AZ')}
         </div>
