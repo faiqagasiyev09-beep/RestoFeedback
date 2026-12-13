@@ -15,7 +15,7 @@
 <label class="choice"><input type="checkbox" id="consent" required> Məlumatlarımın rəyimin cavablandırılması üçün işlənməsinə razıyam.</label>
 <button class="btn full" type="submit">Rəyi göndər</button><div class="ok" id="submitOk">Rəyiniz göndərildi. Təşəkkür edirik!</div><div class="err" id="submitErr"></div>
 </form></section>
-<section id="login" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · STAFF ACCESS</div><h1>Menecer girişi</h1><div>Yalnız səlahiyyətli restoran əməkdaşları üçün.</div></section><form class="card" id="loginForm"><div class="field"><label for="email">E-poçt</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">Şifrə</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn full">Daxil ol</button><div class="err" id="loginErr"></div></form></section>
+<section id="login" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · STAFF ACCESS</div><h1>Menecer girişi</h1><div>Yalnız səlahiyyətli restoran əməkdaşları üçün.</div></section><form class="card" id="loginForm"><div class="field"><label for="email">E-poçt</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">Şifrə</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn full">Daxil ol</button><div class="err" id="loginErr"></div><button type="button" id="forgotPassword" class="btn secondary">Şifrəni unutdum?</button></form></section>
 <section id="reset" class="hidden">
 <section class="hero">
 <h2>Yeni şifrə təyin edin</h2>
@@ -51,7 +51,24 @@ async function loadFeedback(){ $('list').textContent='Yüklənir...';let q=db.fr
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});$('logout').onclick=async()=>{await db.auth.signOut();show('customer')};
 
 init();
+$('forgotPassword').addEventListener('click', async () => {
+  const email = $('email').value.trim();
 
+  if (!email) {
+    alert('Əvvəlcə e-poçt ünvanınızı yazın.');
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.href.split('?')[0]
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('Şifrə bərpa linki e-poçtunuza göndərildi!');
+  }
+});
 db.auth.onAuthStateChange((event, session) => {
   if (event === 'PASSWORD_RECOVERY' && session) {
     show('reset');
