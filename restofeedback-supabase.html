@@ -187,6 +187,40 @@ $('resetForm').addEventListener('submit', async e => {
   } catch (ex) {
     err('resetErr', ex.message || 'Xəta baş verdi.');
   }
+});// RestoFeedback Like / Dislike
+async function castVote(feedbackId, vote) {
+  try {
+    let { data: { session } } = await db.auth.getSession();
+
+    if (!session) {
+      const { error } = await db.auth.signInAnonymously();
+      if (error) throw error;
+    }
+
+    const { error } = await db.rpc('cast_feedback_vote', {
+      p_feedback_id: feedbackId,
+      p_vote: vote
+    });
+
+    if (error) throw error;
+
+    alert('Səsiniz qeydə alındı!');
+  } catch (error) {
+    alert('Xəta: ' + error.message);
+  }
+}
+
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('[data-vote]');
+  if (!btn) return;
+
+  const review = btn.closest('[data-feedback-id]');
+  if (!review) return;
+
+  castVote(
+    review.dataset.feedbackId,
+    Number(btn.dataset.vote)
+  );
 });
   
 </script></body></html>
