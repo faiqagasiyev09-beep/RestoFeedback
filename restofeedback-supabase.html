@@ -87,14 +87,23 @@ init();
       list.textContent='Hələ açıq təsdiqlənmiş rəy yoxdur.';
       return;
     }
-
-    list.innerHTML=data.map(x=>`
+const voteRows = await Promise.all(data.map(async x => {
+  const { data: v } = await db.rpc('get_vote_counts', {
+    p_feedback_id: x.id
+  });
+  return {
+    ...x,
+    likes: v?.[0]?.likes ?? 0,
+    dislikes: v?.[0]?.dislikes ?? 0
+  };
+}));
+    list.innerHTML=voteRows.map(x=>`
      <article class="item" data-feedback-id="${x.id}">
         <b>${esc(x.kind)} · ${esc(x.customer_name || 'Anonim')}</b>
         <p>${esc(x.message)}</p>
         <div class="vote-actions">
-  <button type="button" data-vote="1">👍 Bəyən</button>
-  <button type="button" data-vote="-1">👎 Bəyənmədim</button>
+  <button type="button" data-vote="1">👍 Bəyən (${x.likes})</button>
+  <button type="button" data-vote="-1">👎 Bəyənmədim (${x.dislikes})</button>
 </div>
         <div class="small">
           ${new Date(x.created_at).toLocaleDateString('az-AZ')}
