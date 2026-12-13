@@ -127,6 +127,19 @@ document.getElementById('rejectedCount').textContent =
   data.filter(r => r.moderation_status === 'rejected').length; 
 }
  loadFeedbackStats();
+ db.channel('feedback-realtime')
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'feedback'
+    },
+    () => {
+      loadFeedbackStats();
+    }
+  )
+  .subscribe();
 $('forgotPassword').addEventListener('click', async () => {
   const email = $('email').value.trim();
 
