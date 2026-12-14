@@ -252,11 +252,18 @@ async function loadFeedback(){ $('list').textContent='Yüklənir...';let q=db.fr
   loadFeedbackStats();
 }})}
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});$('logout').onclick=async()=>{
-  await db.auth.signOut();
-  location.reload();
-};
 
-init();
+
+$('logout').onclick = async () => {
+  try {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    location.reload();
+  } catch (e) {
+    alert('Çıxış xətası: ' + e.message);
+  }
+};
+  init();
  async function loadPublicReviews(){
   const list = $('publicReviewList');
   try {
