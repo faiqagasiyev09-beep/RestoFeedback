@@ -80,7 +80,7 @@ show('ownerDashboard');
 }else{
 show('dashboard');
 await loadFeedback();
-}}catch(ex){err('loginErr',ex.message||'Giriş alınmadı.')}});
+ }}catch(ex){err('loginErr',ex.message||'Giriş alınmadı.')}});
 async function loadFeedback(){ $('list').textContent='Yüklənir...';let q=db.from('feedback').select('id,kind,message,customer_name,customer_phone,visibility,moderation_status,status,created_at').order('created_at',{ascending:false});if(currentFilter!=='all')q=q.eq('moderation_status',currentFilter);const {data,error}=await q;if(error){$('list').textContent='Rəyləri yükləmək mümkün olmadı: '+error.message;return}if(!data.length){$('list').textContent='Bu bölmədə rəy yoxdur.';return}$('list').innerHTML=data.map(x=>`<article class="item"><div class="split"><b>${esc(x.kind)} · ${esc(x.customer_name||'Anonim')}</b><span class="tag">${esc(x.moderation_status)}</span></div><div class="small">${new Date(x.created_at).toLocaleString('az-AZ')} · ${esc(x.visibility)} ${x.customer_phone?'· '+esc(x.customer_phone):''}</div><p>${esc(x.message)}</p>${x.moderation_status==='pending'?`<div class="right"><button class="btn" data-id="${x.id}" data-status="approved">Təsdiqlə</button><button class="btn secondary" data-id="${x.id}" data-status="rejected">Rədd et</button></div>`:''}</article>`).join('');$('list').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{const {error}=await db.from('feedback').update({moderation_status:b.dataset.status}).eq('id',b.dataset.id);if(error)alert(error.message);else {
   loadFeedback();
   loadFeedbackStats();
