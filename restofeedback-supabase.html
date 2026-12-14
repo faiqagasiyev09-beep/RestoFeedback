@@ -251,7 +251,10 @@ async function loadFeedback(){ $('list').textContent='Yüklənir...';let q=db.fr
   loadFeedback();
   loadFeedbackStats();
 }})}
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});$('logout').onclick=async()=>{await db.auth.signOut();show('customer')};
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});$('logout').onclick=async()=>{
+  await db.auth.signOut();
+  location.reload();
+};
 
 init();
  async function loadPublicReviews(){
