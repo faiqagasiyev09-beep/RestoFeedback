@@ -218,6 +218,34 @@ button:active {
     font-size: 11px;
   }
 }
+/* YUXARI MENYUNUN DÜZÜLÜŞÜ */
+header.top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px;
+}
+
+header.top > .brand {
+  flex: 1;
+  min-width: 0;
+  font-size: 19px;
+}
+
+header.top > .right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+header.top .btn {
+  width: auto;
+  padding: 9px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><span class="mark">R</span>RestoFeedback</div><div class="right"><button class="btn secondary" id="managerBtn">Menecer girişi</button><button class="btn secondary" id="ownerBtn" onclick="show('login');document.querySelector('#login h1').textContent='Platforma sahibi girişi'">Platforma sahibi girişi</button></div></header>
 <section id="customer"><section class="hero"><div class="eyebrow">YOUR VOICE. BETTER SERVICE.</div><h1>Fikriniz bizim üçün önəmlidir.</h1><div>Rəyinizi bölüşün, xidmətimizi birlikdə yaxşılaşdıraq.</div></section>
