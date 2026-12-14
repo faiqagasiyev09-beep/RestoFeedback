@@ -2,6 +2,81 @@
 <html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RestoFeedback — Cıdır düzü</title>
 <style>
 :root{--g:#147a53;--d:#0d5139;--ink:#17231e;--muted:#68756f;--line:#e3eae6;--bg:#f4f7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.wrap{max-width:760px;margin:auto;padding:18px 14px 42px}.top,.split{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:21px}.mark{display:inline-grid;place-items:center;background:var(--g);color:white;border-radius:11px;width:36px;height:36px;margin-right:8px}.hero{background:linear-gradient(135deg,var(--d),#18845b);color:#fff;border-radius:20px;padding:24px;margin:16px 0}.hero h1{margin:8px 0;font-size:clamp(27px,6vw,36px);line-height:1.15}.eyebrow{font-size:12px;letter-spacing:1.5px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0}.muted,.small{color:var(--muted);font-size:13px}.field{margin:15px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #d5dfd9;border-radius:11px;font:inherit}.field textarea{min-height:110px}.choice{display:flex;gap:9px;border:1px solid var(--line);padding:11px;border-radius:11px;margin:8px 0}.btn{border:0;border-radius:12px;background:var(--g);color:#fff;padding:13px 16px;font-weight:750;cursor:pointer}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.full{width:100%}.notice{background:#fff7e8;padding:11px;border-radius:10px;font-size:13px}.ok{background:#eaf7ef;padding:12px;border-radius:10px;color:#155d3b;display:none;margin-top:12px}.err{background:#fff0ef;padding:12px;border-radius:10px;color:#9b2820;display:none;margin-top:12px}.hidden{display:none!important}.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:white}.tag{background:#e9f5ef;color:var(--d);border-radius:20px;padding:4px 9px;font-size:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--g);color:white}.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}@media(max-width:520px){.card{padding:15px}.hero{padding:21px}}
+/* RESTOFEEDBACK PREMIUM DESIGN */
+:root {
+  --g: #075c3d;
+  --d: #003b29;
+  --ink: #173b2d;
+  --gold: #d6ad55;
+}
+
+body {
+  background: #f5f3ed;
+  color: var(--ink);
+  font-family: Georgia, serif;
+}
+
+.top {
+  background: linear-gradient(110deg, #002f22, #075c3d);
+  color: #fff;
+  border-bottom: 2px solid var(--gold);
+  padding: 16px;
+}
+
+.brand {
+  color: #f2d58d;
+  font-weight: bold;
+}
+
+.hero {
+  background: linear-gradient(135deg, #003b29, #147a53);
+  color: #fff;
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 8px 25px #0002;
+}
+
+.card {
+  border: 1px solid #e5d7b8;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px #173b2d12;
+  background: #fff;
+  padding: 20px;
+}
+
+.btn {
+  background: linear-gradient(120deg, #075c3d, #003b29);
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  border: 1px solid #d8c79e;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.tag {
+  background: #f5e8c7;
+  color: #75551b;
+}
+
+.tabs button.active {
+  background: #075c3d;
+  color: #fff;
+}
+
+button {
+  transition: 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><span class="mark">R</span>RestoFeedback</div><div class="right"><button class="btn secondary" id="managerBtn">Menecer girişi</button><button class="btn secondary" id="ownerBtn" onclick="show('login');document.querySelector('#login h1').textContent='Platforma sahibi girişi'">Platforma sahibi girişi</button></div></header>
 <section id="customer"><section class="hero"><div class="eyebrow">YOUR VOICE. BETTER SERVICE.</div><h1>Fikriniz bizim üçün önəmlidir.</h1><div>Rəyinizi bölüşün, xidmətimizi birlikdə yaxşılaşdıraq.</div></section>
