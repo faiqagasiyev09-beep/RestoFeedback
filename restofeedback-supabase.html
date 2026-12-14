@@ -449,6 +449,9 @@ async function loadOwnerDashboard() {
             ${esc(r.slug || '')}
             · ${r.is_active ? 'Aktiv' : 'Deaktiv'}
           </div>
+      <input type="file" accept="image/*"
+class="restaurant-image-upload"
+data-id="${r.id}">  
         </article>
       `).join('');
     }
