@@ -77,6 +77,7 @@ async function getRestaurant(){const {data,error}=await db.from('restaurants').s
 $('feedbackForm').addEventListener('submit',async e=>{e.preventDefault();clear('submitErr');$('submitOk').style.display='none';try{if(!db)init();if(!restaurantId)await getRestaurant();const payload={restaurant_id:restaurantId,kind:$('kind').value,message:$('message').value.trim(),customer_name:$('name').value.trim()||null,customer_phone:$('phone').value.trim()||null,visibility:document.querySelector('input[name="visibility"]:checked').value};const {error}=await db.from('feedback').insert(payload);if(error)throw error;e.target.reset();$('submitOk').style.display='block'}catch(ex){err('submitErr','Göndərmək mümkün olmadı: '+(ex.message||'Bağlantını yoxlayın.'))}});
 $('managerBtn').onclick=()=>{show('login');init()};$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginErr');try{if(!db)init();const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const {data:p,error:pe}=await db.from('profiles').select('role,restaurant_id').eq('id',data.user.id).single();if(pe)throw pe;if(!['platform_admin','restaurant_manager','restaurant_admin'].includes(p.role))throw new Error('Bu hesabın menecer panelinə giriş icazəsi yoxdur.');if(p.role!=='platform_admin'&&p.restaurant_id!==restaurantId){await getRestaurant();if(p.restaurant_id!==restaurantId)throw new Error('Bu hesab Cıdır düzü restoranına bağlı deyil.')} $('staffEmail').textContent=data.user.email;if(p.role==='platform_admin'){
 show('ownerDashboard');
+ await loadOwnerDashboard();
 }else{
 show('dashboard');
 await loadFeedback();
@@ -257,4 +258,57 @@ document.addEventListener('click', function(e) {
   );
 });
   
+
+async function loadOwnerDashboard() {
+  const list = $('ownerRestaurantList');
+  const stats = $('ownerStats');
+
+  list.textContent = 'Restoranlar yüklənir...';
+  stats.textContent = 'Statistika yüklənir...';
+
+  try {
+    const { data: restaurants, error: restaurantError } =
+      await db.from('restaurants')
+        .select('id,name,slug,is_active')
+        .order('name');
+
+    if (restaurantError) throw restaurantError;
+
+    if (!restaurants || restaurants.length === 0) {
+      list.textContent = 'Restoran tapılmadı.';
+    } else {
+      list.innerHTML = restaurants.map(r => `
+        <article class="item">
+          <b>${esc(r.name)}</b>
+          <div class="small">
+            ${esc(r.slug || '')}
+            · ${r.is_active ? 'Aktiv' : 'Deaktiv'}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    const results = await Promise.all([
+      db.from('feedback').select('id', { count: 'exact', head: true }),
+      db.from('feedback').select('id', { count: 'exact', head: true }).eq('moderation_status', 'pending'),
+      db.from('feedback').select('id', { count: 'exact', head: true }).eq('moderation_status', 'approved'),
+      db.from('feedback').select('id', { count: 'exact', head: true }).eq('moderation_status', 'rejected')
+    ]);
+
+    const error = results.find(r => r.error);
+    if (error) throw error.error;
+
+    stats.innerHTML = `
+      <div>Restoran sayı: <b>${restaurants.length}</b></div>
+      <div>Ümumi rəylər: <b>${results[0].count ?? 0}</b></div>
+      <div>Gözləyən: <b>${results[1].count ?? 0}</b></div>
+      <div>Təsdiqlənən: <b>${results[2].count ?? 0}</b></div>
+      <div>Rədd edilən: <b>${results[3].count ?? 0}</b></div>
+    `;
+  } catch (ex) {
+    list.textContent = 'Xəta: ' + ex.message;
+    stats.textContent = 'Statistika yüklənmədi: ' + ex.message;
+  }
+       }
+ 
 </script></body></html>
