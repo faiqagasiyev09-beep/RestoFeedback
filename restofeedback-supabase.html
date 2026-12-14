@@ -479,7 +479,42 @@ data-id="${r.id}">
   }
        }
  
-async function restoreLoginSession() {
+document.addEventListener('change', async (e) => {
+  const input = e.target.closest('.restaurant-image-upload');
+  if (!input) return;
+
+  const file = input.files[0];
+  const id = input.dataset.id;
+  if (!file || !id) return;
+
+  const ext = file.name.split('.').pop();
+  const path = `${id}/${Date.now()}.${ext}`;
+
+  const { error: uploadError } = await db.storage
+    .from('restaurant-images')
+    .upload(path, file);
+
+  if (uploadError) {
+    alert('Şəkil yüklənmədi: ' + uploadError.message);
+    return;
+  }
+
+  const { data } = db.storage
+    .from('restaurant-images')
+    .getPublicUrl(path);
+
+  const { error } = await db.from('restaurants')
+    .update({ image_url: data.publicUrl })
+    .eq('id', id);
+
+  if (error) {
+    alert('Yadda saxlanmadı: ' + error.message);
+    return;
+  }
+
+  alert('Restoran şəkli uğurla yeniləndi!');
+});
+  async function restoreLoginSession() {
   if (!db) init();
   if (!db) return;
 
