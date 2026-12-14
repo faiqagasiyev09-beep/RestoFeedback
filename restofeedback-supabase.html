@@ -480,6 +480,7 @@ data-id="${r.id}">
        }
  
 document.addEventListener('change', async (e) => {
+  alert('Fayl seçmə hadisəsi işə düşdü');
   const input = e.target.closest('.restaurant-image-upload');
   if (!input) return;
 
