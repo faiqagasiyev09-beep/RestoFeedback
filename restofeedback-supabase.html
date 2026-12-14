@@ -231,7 +231,14 @@ function err(id,msg){$(id).textContent=msg;$(id).style.display='block'}
 function clear(id){$(id).style.display='none';$(id).textContent=''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function init(){if(!window.supabase){alert('İnternet bağlantısını yoxlayın.');return}if(SUPABASE_PUBLISHABLE_KEY.startsWith('PASTE_')){alert('Əvvəlcə fayldakı SUPABASE_PUBLISHABLE_KEY sahəsinə öz Publishable key-inizi əlavə edin.');return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);}
-async function getRestaurant(){const {data,error}=await db.from('restaurants').select('id,name').eq('slug',RESTAURANT_SLUG).eq('is_active',true).single();if(error)throw error;restaurantId=data.id}
+async function getRestaurant(){const {data,error}=await db.from('restaurants').select('id,name,image_url').eq('slug',RESTAURANT_SLUG).eq('is_active',true).single();if(error)throw error;restaurantId=data.id ; const hero = document.querySelector('#customer .hero');
+if (hero && data.image_url) {
+  const photo = document.createElement('img');
+  photo.src = data.image_url;
+  photo.alt = data.name;
+  photo.style.cssText = 'width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:18px;';
+  hero.prepend(photo);
+  }}
 $('feedbackForm').addEventListener('submit',async e=>{e.preventDefault();clear('submitErr');$('submitOk').style.display='none';try{if(!db)init();if(!restaurantId)await getRestaurant();const payload={restaurant_id:restaurantId,kind:$('kind').value,message:$('message').value.trim(),customer_name:$('name').value.trim()||null,customer_phone:$('phone').value.trim()||null,visibility:document.querySelector('input[name="visibility"]:checked').value};const {error}=await db.from('feedback').insert(payload);if(error)throw error;e.target.reset();$('submitOk').style.display='block'}catch(ex){err('submitErr','Göndərmək mümkün olmadı: '+(ex.message||'Bağlantını yoxlayın.'))}});
 $('managerBtn').onclick=()=>{show('login');init()};$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginErr');try{if(!db)init();const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const {data:p,error:pe}=await db.from('profiles').select('role,restaurant_id').eq('id',data.user.id).single();if(pe)throw pe;if(!['platform_admin','restaurant_manager','restaurant_admin'].includes(p.role))throw new Error('Bu hesabın menecer panelinə giriş icazəsi yoxdur.');if(p.role!=='platform_admin'&&p.restaurant_id!==restaurantId){await getRestaurant();if(p.restaurant_id!==restaurantId)throw new Error('Bu hesab Cıdır düzü restoranına bağlı deyil.')} $('staffEmail').textContent=data.user.email;if(p.role==='platform_admin'){
 show('ownerDashboard');
