@@ -68,7 +68,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Q9S5k5uj0VWcNO4GcQpVMA_F9bw4xcA';
 const RESTAURANT_SLUG='cidir-duzu-baku';
 let db=null, restaurantId=null, currentFilter='all';
 const $=id=>document.getElementById(id);
-function show(id){['customer','login','dashboard','reset'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function show(id){['customer','login','dashboard','reset','ownerDashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function err(id,msg){$(id).textContent=msg;$(id).style.display='block'}
 function clear(id){$(id).style.display='none';$(id).textContent=''}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
