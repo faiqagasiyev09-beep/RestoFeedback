@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RestoFeedback — Platforma sahibi paneli</title>
+<style>
+:root{--green:#003b29;--green2:#004b35;--gold:#e0bd63;--ink:#102d22;--muted:#718078;--paper:#f7f7f4;--line:#e8e8e3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,Helvetica,sans-serif}
+.wrap{max-width:1024px;margin:0 auto;padding:0 0 100px}
+.top{height:100px;background:linear-gradient(90deg,#001d15eF,#002a1ef2),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85') center/cover;display:flex;align-items:center;justify-content:space-between;padding:10px 26px;border-bottom:1px solid var(--gold);gap:12px}
+.brand{display:flex;align-items:center;gap:14px;color:#f7e4a5;min-width:0;font-family:Georgia,serif;font-size:clamp(22px,4vw,38px);font-weight:700;line-height:1.05}
+.brand .mark{width:74px;height:74px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:42px;flex:none}
+.brand small{display:block;font:16px/1.2 Arial,sans-serif;color:#fff;margin-top:5px}
+.top .right{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex:none}
+.icon-btn,.login-btn{height:64px;min-width:64px;border:1.5px solid var(--gold);border-radius:40px;background:#001d1599;color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font-size:21px;padding:0 16px;cursor:pointer;position:relative}
+.icon-btn svg,.login-btn svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
+.login-btn{min-width:140px}
+.notify-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:#e32636;right:2px;top:1px;display:none}
+#customer{display:block}
+.hero{position:relative;margin:0;min-height:420px;border:0;border-radius:0;padding:20px 24px 24px;text-align:center;color:#fff;background:linear-gradient(180deg,#071b13a8,#071b13a0),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=90') center 48%/cover;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}
+.hero .eyebrow{display:none}
+.hero h1{font:700 clamp(36px,6.5vw,64px)/1.1 Georgia,serif;margin:52px 0 18px;text-shadow:0 2px 8px #000}
+.hero .hero-rule{height:3px;width:min(370px,65%);background:var(--gold);margin:0 auto 16px;position:relative}
+.hero .hero-rule:after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);background:#3c3523;padding:0 8px;font-size:17px}
+.hero .hero-sub{font:700 clamp(21px,3vw,31px)/1.2 Georgia,serif;text-shadow:0 2px 6px #000}
+.feature-glass{width:min(88%,790px);margin:auto auto 0;display:grid;grid-template-columns:repeat(4,1fr);background:#071e17a8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid #e7ca7b;border-radius:27px;padding:12px 8px;color:#fff}
+.feature{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:2px 8px;font-size:17px;line-height:1.25;text-align:center}
+.feature+.feature{border-left:1px solid #d9c78c88}
+.feature svg{width:43px;height:43px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#fff;border:1px solid #eee;border-radius:30px;box-shadow:0 7px 24px #152d2010;padding:24px;margin:18px 22px}
+#feedbackForm{padding:22px 30px 28px;text-align:center}
+#feedbackForm h2{font-size:clamp(29px,4.4vw,42px);margin:0 0 4px;color:var(--green)}
+.intro-copy{font-size:19px;max-width:620px;margin:0 auto 25px}
+.gold-divider{height:4px;width:115px;border-radius:5px;background:var(--gold);margin:0 auto 22px}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.category-card{border:1px solid transparent;border-radius:24px;min-height:180px;padding:17px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:#17251d}
+.category-card svg{width:60px;height:60px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.category-card strong{font-size:23px}
+.category-card span{font-size:16px;line-height:1.25}
+.category-card.thanks{background:#e5f5e9;color:#08702f}
+.category-card.suggest{background:#fff3d9;color:#b87900}
+.category-card.complaint{background:#fbe7e8;color:#a91e2e}
+.category-card.active{outline:3px solid var(--gold);box-shadow:0 4px 15px #b78d2a30}
+.cta{width:100%;border:0;border-radius:50px;background:linear-gradient(90deg,#00412d,#002b1e);color:white;padding:17px 18px;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px;cursor:pointer}
+.cta svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2}
+.review-note{color:#858b87;margin:14px 0 22px;font-size:16px}
+.field{text-align:left;margin:15px 0}
+.field label{display:block;font-weight:700;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:14px 16px;border:1px solid #d9dfdb;border-radius:16px;font:inherit;background:#fff;color:var(--ink)}
+.field textarea{min-height:105px}
+.choice{display:flex;gap:9px;border:1px solid var(--line);padding:11px;border-radius:11px;margin:8px 0}
+.rating-stars{display:flex;gap:5px;align-items:center}
+.rating-stars button{border:0;background:transparent;padding:0;color:#c9c9c9;font-size:39px;line-height:1;cursor:pointer}
+.rating-stars button.selected{color:#e8b91d}
+.rating-label{font-size:14px;color:var(--muted);margin-top:5px}
+.btn{border:0;border-radius:13px;background:var(--green);color:#fff;padding:13px 16px;font-weight:750;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.full{width:100%}
+.ok{background:#eaf7ef;padding:12px;border-radius:10px;color:#155d3b;display:none;margin-top:12px}
+.err{background:#fff0ef;padding:12px;border-radius:10px;color:#9b2820;display:none;margin-top:12px}
+.hidden{display:none!important}
+
+.customer-community{margin:22px 22px 26px;padding:20px;background:linear-gradient(135deg,#003b29,#07563e);border:3px solid #e4c36d;border-radius:25px;color:#fff;box-shadow:0 6px 18px #003b2920}.community-top{display:flex;gap:14px;align-items:flex-start}.community-icon{flex:0 0 48px;width:48px;height:48px;border-radius:16px;background:#e7c66c;color:#06412f;display:grid;place-items:center;font-size:30px}.community-top strong{display:block;font-size:20px;line-height:1.25}.community-top p{margin:7px 0 0;color:#e4eee8;font-size:14px;line-height:1.5}.community-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}.community-feature{background:#ffffff12;border:1px solid #ffffff30;border-radius:15px;padding:12px 10px;min-width:0}.community-feature>span{font-size:22px;display:block;margin-bottom:7px}.community-feature b{display:block;font-size:13px;line-height:1.25}.community-feature small{display:block;color:#d9e8df;font-size:11px;line-height:1.4;margin-top:5px}.community-cta{margin-top:15px;width:100%;border:0;border-radius:13px;padding:12px 15px;background:#e7c66c;color:#073c2c;font:700 15px inherit;cursor:pointer}.community-cta span{float:right;font-size:19px;line-height:16px}@media(max-width:430px){.customer-community{margin:18px 14px 22px;padding:16px}.community-features{gap:7px}.community-feature{padding:10px 8px}.community-feature b{font-size:12px}.community-feature small{font-size:10px}.community-top strong{font-size:18px}}
+.stats-strip{margin:18px 22px;background:linear-gradient(110deg,#003b29,#005238);border:4px solid #e4c36d;border-radius:27px;color:#fff;display:grid;grid-template-columns:repeat(3,1fr);padding:14px 10px;box-shadow:0 5px 15px #003b2920}
+.stat{display:flex;align-items:center;justify-content:center;gap:13px;padding:4px 8px}
+.stat+.stat{border-left:1px solid #e5d18e}
+.stat svg{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:2}
+.stat b{display:block;font-size:30px;line-height:1.05}
+.stat span{font-size:16px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:25px 28px 10px}
+.section-heading h2{font-size:27px;margin:0;color:var(--green)}
+.section-heading .star{color:#e7b72d;font-size:32px;margin-right:9px}
+.section-heading button{background:none;border:0;color:#8a681e;font-weight:700;font-size:16px}
+#publicReviews.card{background:transparent;border:0;box-shadow:none;padding:0;margin:12px 22px}
+#publicReviews>h2{display:none}
+#publicReviewList{color:var(--muted)}
+.review-item{background:#fff;border:1px solid #e6e6e2;border-radius:22px;padding:17px 19px;margin:12px 0;box-shadow:0 3px 10px #00000008}
+.review-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.review-kind{font-weight:800;color:var(--green);font-size:18px}
+.review-time{color:#888;font-size:14px;white-space:nowrap}
+.review-message{color:#1d2923;font-size:17px;margin:8px 0}
+.review-stars{color:#e8b91d;letter-spacing:2px;font-size:22px;margin:5px 0}
+.review-stars .empty{color:#c9c9c9}
+.vote-actions{display:flex;gap:8px;flex-wrap:wrap}
+.vote-actions button{background:#fff;border:1px solid #d6d6d6;border-radius:8px;padding:6px 10px;font-size:14px}
+#stats{background:transparent;border:0;box-shadow:none}
+#stats h2{display:none}
+.stats-details{display:none}
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,1024px);height:84px;background:linear-gradient(90deg,#003d2b,#002c20);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:7px 5px 9px;border-radius:24px 24px 0 0;color:#fff;box-shadow:0 -4px 20px #0002}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;text-decoration:none;font-size:13px;background:none;border:0;min-width:0}
+.nav-item svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav-item.active{color:#f0cf75}
+.nav-center{position:relative;top:-30px}
+.nav-center .circle{width:104px;height:104px;border-radius:50%;background:linear-gradient(145deg,#f1d276,#bd8d24);border:5px solid #fff;outline:2px solid #d9b553;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px #0003}
+.nav-center svg{width:39px;height:39px;stroke:#fff;fill:none;stroke-width:2}
+.nav-center span{font-size:13px}
+.modal-backdrop{position:fixed;inset:0;background:#0008;z-index:100;display:none;align-items:flex-start;justify-content:flex-end;padding:110px 18px 18px}
+.modal-backdrop.open{display:flex}
+.pop-panel{width:min(320px,90vw);background:#fff;border:1px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 15px 40px #0004}
+.pop-panel h3{margin:0 0 12px;color:var(--green)}
+.pop-panel button{display:block;width:100%;text-align:left;background:#f7f7f4;border:1px solid #eee;border-radius:10px;padding:11px;margin:7px 0;color:var(--ink)}
+
+.language-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.language-panel-head h3{margin:0 0 12px}
+.pop-panel button.selected-lang{border:2px solid var(--gold);background:#f0f7ef;font-weight:800}
+.pop-panel button.selected-lang::after{content:'✓';float:right;color:#087747;font-weight:900}
+.pop-panel .language-close{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin:0 0 12px auto;text-align:center;border:0;border-radius:50%;background:#f3f3ef;font-size:25px;line-height:1}
+\n#login,#reset,#dashboard,#ownerDashboard{padding-top:15px}
+#login .hero,#reset .hero,#dashboard .hero,#ownerDashboard .hero{min-height:0;margin:0 18px 16px;border-radius:20px}
+.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:white}
+.tag{background:#f5e8c7;color:#75551b;border-radius:20px;padding:4px 9px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button.active{background:var(--green);color:white}
+.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+footer{color:#777;text-align:center;padding:16px}
+@media(max-width:600px){
+ .top{height:100px;padding:8px 12px;gap:6px}
+ .brand{font-size:22px;gap:8px}
+ .brand .mark{width:57px;height:57px;font-size:32px}
+ .brand small{font-size:11px}
+ .top .right{gap:7px}
+ .icon-btn{width:48px;height:48px;min-width:48px;padding:0}
+ .icon-btn svg{width:23px;height:23px}
+ .login-btn{height:48px;min-width:0;padding:0 10px;font-size:15px}
+ .login-btn svg{width:22px;height:22px}
+ .hero{min-height:390px;padding:16px 12px 20px}
+ .hero h1{margin:45px 0 17px;font-size:38px}
+ .hero .hero-sub{font-size:21px}
+ .feature-glass{width:94%;border-radius:23px;padding:10px 3px}
+ .feature{font-size:13px;padding:2px 4px}
+ .feature svg{width:34px;height:34px}
+ .card{margin:14px 12px;padding:18px;border-radius:26px}
+ #feedbackForm{padding:21px 18px 24px}
+ .intro-copy{font-size:16px}
+ .category-grid{gap:7px}
+ .category-card{min-height:154px;border-radius:20px;padding:12px 5px}
+ .category-card svg{width:47px;height:47px}
+ .category-card strong{font-size:17px}
+ .category-card span{font-size:13px}
+ .cta{font-size:20px;padding:15px 10px}
+ .stats-strip{margin:14px 12px;padding:10px 3px;border-width:3px;border-radius:22px}
+ .stat{gap:6px;padding:3px}
+ .stat svg{width:31px;height:31px}
+ .stat b{font-size:23px}
+ .stat span{font-size:12px}
+ .section-heading{margin:20px 18px 8px}
+ .section-heading h2{font-size:23px}
+ #publicReviews.card{margin:8px 12px}
+ .review-item{padding:14px;border-radius:19px}
+ .review-kind{font-size:15px}
+ .review-time{font-size:12px}
+ .review-message{font-size:15px}
+ .review-stars{font-size:20px}
+ .bottom-nav{height:76px;padding-bottom:7px}
+ .nav-item{font-size:11px}
+ .nav-item svg{width:24px;height:24px}
+ .nav-center{top:-27px}
+ .nav-center .circle{width:94px;height:94px}
+ .nav-center svg{width:34px;height:34px}
+}
+
+/* Focused mobile header + bottom navigation corrections */
+@media(max-width:600px){
+  .top{
+    height:88px !important;
+    padding:7px 10px !important;
+    gap:5px !important;
+    flex-wrap:nowrap !important;
+  }
+  .brand{
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    font-size:19px !important;
+    gap:7px !important;
+    white-space:nowrap !important;
+  }
+  .brand .mark{
+    width:47px !important;
+    height:47px !important;
+    min-width:47px !important;
+    font-size:27px !important;
+    border-width:2px !important;
+  }
+  .brand small{
+    font-size:9px !important;
+    white-space:normal !important;
+    max-width:185px !important;
+    line-height:1.1 !important;
+  }
+  .top .right{
+    flex:0 0 auto !important;
+    gap:5px !important;
+    margin-left:auto !important;
+  }
+  .top .right .icon-btn{
+    width:39px !important;
+    height:39px !important;
+    min-width:39px !important;
+    padding:0 !important;
+    border-width:1.2px !important;
+  }
+  .top .right .icon-btn svg{
+    width:19px !important;
+    height:19px !important;
+  }
+  .top .right .login-btn{
+    width:auto !important;
+    min-width:88px !important;
+    height:39px !important;
+    padding:0 8px !important;
+    gap:5px !important;
+    font-size:13px !important;
+    border-width:1.2px !important;
+  }
+  .top .right .login-btn svg{
+    width:18px !important;
+    height:18px !important;
+  }
+  .notify-dot{
+    width:9px !important;
+    height:9px !important;
+    right:0 !important;
+    top:0 !important;
+  }
+  .bottom-nav{
+    height:92px !important;
+    padding:7px 5px 10px !important;
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    align-items:center !important;
+    border-radius:21px 21px 0 0 !important;
+  }
+  .bottom-nav .nav-item{
+    min-height:66px !important;
+    height:66px !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:4px !important;
+    font-size:12px !important;
+    line-height:1.15 !important;
+    white-space:nowrap !important;
+    overflow:visible !important;
+  }
+  .bottom-nav .nav-item svg{
+    width:25px !important;
+    height:25px !important;
+    flex:none !important;
+  }
+  .bottom-nav .nav-center{
+    top:-17px !important;
+    height:80px !important;
+    min-height:80px !important;
+  }
+  .bottom-nav .nav-center .circle{
+    width:82px !important;
+    height:82px !important;
+    border-width:4px !important;
+    outline-width:1px !important;
+  }
+  .bottom-nav .nav-center svg{
+    width:30px !important;
+    height:30px !important;
+  }
+  .bottom-nav .nav-center span{
+    font-size:12px !important;
+  }
+  .wrap{padding-bottom:115px !important}
+}
+
+
+/* Header overlap fix: keep brand and the three controls in separate lanes */
+@media(max-width:600px){
+  .top{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    padding:7px 9px !important;
+    gap:6px !important;
+  }
+  .top .brand{
+    flex:1 1 0 !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    overflow:hidden !important;
+    gap:6px !important;
+    font-size:clamp(15px,3.1vw,19px) !important;
+  }
+  .top .brand .mark{
+    flex:0 0 43px !important;
+    width:43px !important;
+    min-width:43px !important;
+    height:43px !important;
+    font-size:25px !important;
+  }
+  .top .brand > span:last-child{
+    display:block !important;
+    flex:1 1 0 !important;
+    min-width:0 !important;
+    width:0 !important;
+    overflow:hidden !important;
+    white-space:normal !important;
+    line-height:1.02 !important;
+  }
+  .top .brand small{
+    display:block !important;
+    max-width:100% !important;
+    font-size:clamp(8px,1.75vw,10px) !important;
+    line-height:1.12 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    margin-top:4px !important;
+  }
+  .top .right{
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    gap:5px !important;
+    margin:0 !important;
+  }
+  .top .right .icon-btn{
+    flex:0 0 37px !important;
+    width:37px !important;
+    min-width:37px !important;
+    height:37px !important;
+  }
+  .top .right .icon-btn svg{width:18px !important;height:18px !important}
+  .top .right .login-btn{
+    flex:0 0 auto !important;
+    width:82px !important;
+    min-width:82px !important;
+    height:37px !important;
+    padding:0 6px !important;
+    gap:4px !important;
+    font-size:12px !important;
+    white-space:nowrap !important;
+  }
+  .top .right .login-btn svg{width:17px !important;height:17px !important}
+}
+
+
+/* Approved cream-and-sage feedback form palette */
+#feedbackForm.card{
+  background:linear-gradient(145deg,#fffaf0 0%,#fbf3df 100%) !important;
+  border:1px solid #eadbb5 !important;
+  box-shadow:0 12px 30px #173b2a18 !important;
+}
+#feedbackForm h2{color:#073c2a !important}
+#feedbackForm .intro-copy{color:#26352e !important}
+#feedbackForm .field input,
+#feedbackForm .field textarea,
+#feedbackForm .field select{
+  background:#edf5eb !important;
+  border:1px solid #c8ddc8 !important;
+  color:#18372a !important;
+  border-radius:18px !important;
+}
+#feedbackForm .field input:focus,
+#feedbackForm .field textarea:focus,
+#feedbackForm .field select:focus{
+  outline:2px solid #9dbf9e !important;
+  border-color:#6b9d78 !important;
+}
+#feedbackForm .choice{
+  background:#f2f7ed !important;
+  border:1px solid #d6e4d0 !important;
+  border-radius:14px !important;
+}
+#feedbackForm .cta,
+#feedbackForm button[type="submit"]{
+  background:linear-gradient(100deg,#003b29,#002b1e) !important;
+  border:2px solid #dfbd61 !important;
+  box-shadow:0 5px 13px #123c2a25 !important;
+}
+#feedbackForm .category-card.thanks{
+  background:linear-gradient(145deg,#e5f4e5,#d8ead9) !important;
+  border-color:#a9cfae !important;
+}
+#feedbackForm .category-card.suggest{
+  background:linear-gradient(145deg,#fff1cf,#f9e4ad) !important;
+  border-color:#efd18a !important;
+}
+#feedbackForm .category-card.complaint{
+  background:linear-gradient(145deg,#fde7e5,#f6d4d1) !important;
+  border-color:#e9b2ae !important;
+}
+#feedbackForm .category-card.active{box-shadow:0 0 0 2px #087a43,0 5px 14px #173b2a18 !important}
+#feedbackForm .rating-stars button.selected{color:#e8b526 !important;text-shadow:0 1px 1px #b37a1c55}
+#feedbackForm .rating-label{color:#52665a !important}
+
+
+/* Refined review cards + category selection */
+.review-item{
+  background:linear-gradient(145deg,#fffdf8 0%,#fffaf0 100%) !important;
+  border:1px solid #e6dcc5 !important;
+  border-radius:24px !important;
+  padding:19px 20px !important;
+  margin:14px 0 !important;
+  box-shadow:0 7px 20px #183b2a12 !important;
+}
+.review-kind{color:#06432e !important;font-weight:800 !important}
+.review-time{color:#85877f !important}
+.review-message{color:#26352e !important;line-height:1.5 !important}
+.review-stars{color:#e6b629 !important;letter-spacing:2px !important}
+.review-stars .empty{color:#c9c9c9 !important}
+.vote-actions{gap:9px !important}
+.vote-actions button{
+  background:#fff !important;
+  border:1px solid #cfd9cf !important;
+  border-radius:13px !important;
+  color:#173c2b !important;
+  padding:8px 13px !important;
+  font-weight:600 !important;
+}
+.vote-actions button:first-child{border-color:#b8d3bc !important}
+.category-card{
+  position:relative !important;
+  border:2px solid transparent !important;
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease !important;
+}
+.category-card.active{
+  outline:none !important;
+  border:3px solid #078044 !important;
+  box-shadow:0 0 0 3px #07804420,0 7px 17px #173b2a18 !important;
+  transform:translateY(-2px) !important;
+}
+.category-card.active::after{
+  content:"✓";
+  position:absolute;
+  top:8px;right:8px;
+  width:27px;height:27px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:#078044;color:#fff;
+  font-size:18px;font-weight:900;
+  box-shadow:0 2px 7px #123c2a35;
+}
+.category-card svg{
+  width:58px !important;height:58px !important;
+  fill:none !important;stroke:currentColor !important;
+  stroke-width:2.2 !important;stroke-linecap:round !important;stroke-linejoin:round !important;
+}
+#focusFeedback{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  gap:11px !important;
+  min-height:58px !important;
+  border-radius:19px !important;
+  font-weight:800 !important;
+  letter-spacing:.1px !important;
+}
+#focusFeedback svg{width:25px !important;height:25px !important;stroke:#fff !important;stroke-width:2 !important}
+#focusFeedback span:last-child{display:none !important}
+#focusFeedback span[data-i18n="giveFeedback"]{display:inline !important}
+#feedbackForm button[type="submit"]{
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  gap:10px !important;border-radius:18px !important;min-height:56px !important;
+  font-weight:800 !important;
+}
+@media(max-width:600px){
+ .review-item{padding:16px 15px !important;border-radius:21px !important}
+ .review-kind{font-size:17px !important}
+ .review-time{font-size:12px !important}
+ .review-message{font-size:17px !important}
+ .vote-actions button{font-size:14px !important;padding:7px 10px !important}
+ .category-card.active::after{width:24px;height:24px;font-size:16px;top:6px;right:6px}
+}
+
+
+#focusFeedback span[data-i18n="giveFeedback"]{display:inline !important}
+#focusFeedback span:last-child{display:inline !important}
+#focusFeedback{gap:11px !important}
+#focusFeedback svg{flex:0 0 auto}
+#feedbackForm button[type="submit"] .send-icon{
+  width:23px;height:23px;flex:0 0 auto;
+  fill:none;stroke:#fff;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.vote-actions button{display:inline-flex;align-items:center;gap:7px}
+.vote-actions button span{font-variant-numeric:tabular-nums}
+
+
+/* MANAGER PANEL — refined responsive workspace */
+#dashboard{max-width:100%;padding:8px 0 28px}
+#dashboard>.hero{margin:12px 0 18px;text-align:left;padding:26px 24px}
+#dashboard>.hero h1{font-size:clamp(25px,5vw,32px)}
+#dashboard>.card{background:linear-gradient(180deg,#fff,#fcfbf7);border:1px solid #e6dcc6;box-shadow:0 12px 30px #173b2d12}
+#dashboard .split h2{margin:0;color:#064b34}
+#dashboard .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+#dashboard .tabs .btn{padding:10px 7px;font-size:13px;border-radius:12px;min-width:0}
+#dashboard .item.manager-review{padding:17px;margin:13px 0;border:1px solid #e8dfcc;border-radius:17px;box-shadow:0 5px 16px #173b2d0b}
+.manager-review-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.manager-review-head b{font-size:15px;color:#123e2d}
+.manager-review .small{margin-top:5px;line-height:1.5}
+.manager-review p{white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0;color:#293c33}
+.manager-review .tag{white-space:nowrap;font-weight:700}
+.manager-review .status-approved{background:#e3f4e9;color:#14613b}
+.manager-review .status-pending{background:#fff2d7;color:#855b13}
+.manager-review .status-rejected{background:#fde8e5;color:#9b3027}
+.manager-actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #eee8dc;padding-top:12px}
+.manager-actions .btn{padding:10px 13px;font-size:13px}
+.manager-actions .danger{background:#fff1ef;color:#9b3027;border:1px solid #f1c7c1}
+#dashboard #logout{padding:10px 15px}
+@media(max-width:480px){
+ #dashboard .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .manager-review-head{flex-direction:column}
+ .manager-review .tag{align-self:flex-start}
+ .manager-actions .btn{flex:1 1 calc(50% - 8px)}
+}
+
+
+
+/* V12 — close visual match to the approved manager-panel reference */
+#dashboard.manager-shell{max-width:760px;margin:0 auto;padding:0 0 96px;background:#f4f7f7;color:#132c25}
+.manager-topbar{margin:0 -18px;padding:15px 18px;min-height:78px;background:linear-gradient(112deg,#002e22 0%,#075b42 100%);border-bottom:2px solid #19bd8b}
+.manager-brand{font:800 19px/1 system-ui,sans-serif;letter-spacing:-.5px}
+.manager-logo{width:43px;height:43px;border:2px solid #2bd5a4;border-radius:50% 50% 50% 12px;color:#43dfb3;font:900 24px Georgia;background:#ffffff0c}
+.manager-brand small{font:800 8px system-ui;letter-spacing:1.5px;color:#a6e9d3}
+.manager-top-actions{gap:9px}
+.manager-panel-badge{border:1px solid #32c99d;color:#d8fff0;border-radius:9px;padding:7px 9px;font:700 10px system-ui;white-space:nowrap}
+.manager-icon{width:36px;height:36px;border:1px solid #ffffff38;background:#ffffff12;color:#fff;font-size:18px}
+.manager-bell{display:grid;place-items:center;position:relative;border-radius:50%}
+.manager-bell b{position:absolute;right:-5px;top:-6px;min-width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#ed4545;color:white;font:800 10px system-ui}
+.manager-profile{border-radius:50%;font-size:17px;background:#f6fbf8;color:#164b37;border:0;box-shadow:inset 0 0 0 5px #e6f1eb}
+.manager-welcome{margin:16px 0 13px;padding:22px 20px;border-radius:20px;background:linear-gradient(120deg,#003b2b,#087550);box-shadow:0 8px 22px #003b2b20}
+.manager-welcome h1{font:800 25px/1.15 system-ui;margin:7px 0}
+.manager-welcome p{font:13px/1.45 system-ui;color:#e0f2e9}
+.manager-welcome-mark{width:58px;height:58px;border:1px solid #ffffff4d;border-radius:50%;background:#ffffff13;color:#b6f5dc;font:800 30px system-ui}
+.manager-restaurant{padding:12px 14px;border-radius:17px;background:#fff;border:1px solid #e0e9e5;box-shadow:0 5px 16px #163b2b0b}
+.manager-restaurant-thumb{width:55px;height:55px;border-radius:13px;background:linear-gradient(135deg,#e6eee8,#cbded2);font-size:26px;overflow:hidden}
+.manager-restaurant-info b{font:800 15px system-ui;color:#172c25}
+.manager-restaurant-info span{font:12px system-ui;color:#66756e}
+.manager-stat-grid{gap:8px;margin:12px 0 17px}
+.manager-stat{min-height:128px;padding:12px 4px 10px;border-radius:17px;border:1px solid #e6ece9;box-shadow:0 5px 15px #193b2c0b}
+.manager-stat b{font:850 24px system-ui;color:#101c18}
+.manager-stat small{font:600 11px system-ui;color:#56645e}
+.stat-icon{width:34px;height:34px;font:800 18px system-ui}
+.manager-review-section{padding:16px 14px 18px;border-radius:21px;border:1px solid #e2eae6;background:#fff;box-shadow:0 7px 20px #183e2c0a}
+.manager-section-title h2{font:850 19px system-ui;color:#132f25}
+.manager-count{font:700 11px system-ui;background:#e5f5ec;color:#12764b}
+.manager-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+#dashboard .manager-tabs .btn{padding:10px 5px;border-radius:12px;font:700 11px system-ui;background:#f4f6f7;color:#26362f;border:1px solid #e1e7e4}
+#dashboard .manager-tabs .btn.active{background:#08764f;color:#fff;border-color:#08764f;box-shadow:0 4px 10px #08764f22}
+#dashboard .manager-review{padding:14px 13px;margin:11px 0;border-radius:19px;background:#fff;border:1px solid #e4ebe7;box-shadow:0 5px 15px #193b2c0b}
+#dashboard .manager-review-head{align-items:flex-start}
+#dashboard .manager-review-head b{font:800 14px system-ui;color:#075b3d}
+#dashboard .manager-review .small{font:11px system-ui;color:#69766f}
+#dashboard .manager-review p{font:14px/1.45 system-ui;color:#172820;margin:12px 0 13px}
+#dashboard .manager-review .tag{font:700 10px system-ui;border-radius:20px;padding:5px 9px}
+#dashboard .manager-actions{display:grid;grid-template-columns:1fr 1fr 0.72fr;gap:7px;border:0;padding:0}
+#dashboard .manager-actions .btn{min-height:42px;padding:9px 5px;border-radius:12px;font:750 11px system-ui;white-space:normal}
+#dashboard .manager-actions .btn:not(.secondary):not(.danger){background:#07875b;border:1px solid #07875b;color:white}
+#dashboard .manager-actions .btn.secondary{background:#fff5e6;color:#98600b;border:1px solid #f4d28e}
+#dashboard .manager-actions .btn.danger{background:#fff0ef;color:#c42d36;border:1px solid #f5bfc1}
+.manager-bottom-nav{position:sticky;bottom:0;z-index:5;grid-template-columns:repeat(4,1fr);margin:18px -18px -10px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3eae6;box-shadow:0 -6px 20px #173b2d10}
+.manager-nav-item{font:650 10px system-ui;gap:2px}
+.manager-nav-item span{font:23px system-ui}
+.manager-nav-item.active{color:#07835a}
+@media(max-width:480px){
+ #dashboard.manager-shell{padding-left:0;padding-right:0}
+ .manager-topbar{margin:0 -14px;padding:13px 12px;min-height:72px}
+ .manager-brand{font-size:16px;gap:7px}
+ .manager-logo{width:38px;height:38px;font-size:21px}
+ .manager-brand small{font-size:7px}
+ .manager-top-actions{gap:6px}
+ .manager-panel-badge{font-size:9px;padding:6px 7px}
+ .manager-icon{width:33px;height:33px}
+ .manager-welcome{padding:19px 16px}
+ .manager-welcome h1{font-size:23px}
+ .manager-welcome-mark{width:49px;height:49px;font-size:25px}
+ .manager-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .manager-stat{min-height:117px;padding:10px 2px}
+ .manager-stat b{font-size:21px}
+ .manager-stat small{font-size:9px;line-height:1.2}
+ .stat-icon{width:30px;height:30px}
+ .manager-review-section{padding:14px 10px}
+ .manager-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #dashboard .manager-tabs .btn{font-size:10px;padding:9px 3px}
+ #dashboard .manager-review{padding:13px 11px}
+ #dashboard .manager-review-head{flex-direction:row}
+ #dashboard .manager-review-head b{font-size:13px}
+ #dashboard .manager-review .tag{font-size:9px}
+ #dashboard .manager-actions{grid-template-columns:1fr 1fr .72fr;gap:5px}
+ #dashboard .manager-actions .btn{font-size:10px;min-height:40px}
+ .manager-bottom-nav{margin-left:-14px;margin-right:-14px}
+}
+
+
+/* V13 — manager dashboard as a dedicated full-screen mobile app */
+body.manager-mode{margin:0;background:#f2f6f5;min-height:100vh}
+body.manager-mode .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 14px 0;min-height:100vh;background:#f2f6f5}
+body.manager-mode #dashboard.manager-shell{width:100%;max-width:none;margin:0;padding:0 0 92px;background:transparent}
+body.manager-mode .manager-topbar{margin:0 -14px;padding:13px 14px;min-height:76px;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #002e2218}
+body.manager-mode .manager-welcome{margin-top:15px}
+body.manager-mode .manager-restaurant{margin-top:12px}
+body.manager-mode .manager-stat-grid{margin-top:12px}
+body.manager-mode .manager-review-section{margin-top:2px}
+body.manager-mode .manager-bottom-nav{position:fixed;left:0;right:0;bottom:0;max-width:760px;margin:0 auto;z-index:20;padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+body.manager-mode .manager-nav-item{min-height:43px}
+body.manager-mode .manager-nav-item.active span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e4f6ec}
+body.manager-mode .manager-review-section{margin-bottom:14px}
+body.manager-mode #list{min-height:80px}
+body.manager-mode #list:empty:after{content:'Hələlik rəy yoxdur';display:block;padding:20px;text-align:center;color:#718078}
+@media(min-width:761px){
+ body.manager-mode .wrap{max-width:760px}
+ body.manager-mode .manager-bottom-nav{border-left:1px solid #e3eae6;border-right:1px solid #e3eae6}
+}
+@media(max-width:380px){
+ body.manager-mode .manager-brand{font-size:15px}
+ body.manager-mode .manager-panel-badge{font-size:8px;padding:6px}
+ body.manager-mode .manager-top-actions{gap:5px}
+ body.manager-mode .manager-stat-grid{gap:4px}
+ body.manager-mode .manager-stat small{font-size:8px}
+ body.manager-mode .manager-review-section{padding-left:9px;padding-right:9px}
+ body.manager-mode #dashboard .manager-actions .btn{font-size:9px;padding-left:3px;padding-right:3px}
+}
+
+
+/* V14 — faithful single-screen manager dashboard */
+body.manager-mode{margin:0!important;background:#f4f7f7!important;min-height:100vh}
+body.manager-mode .wrap{width:100%!important;max-width:760px!important;margin:0 auto!important;padding:0 14px 0!important;min-height:100vh;background:#f4f7f7}
+body.manager-mode>.wrap>header.top,body.manager-mode .wrap>header.top,body.manager-mode .wrap>footer{display:none!important}
+body.manager-mode #dashboard.manager-shell{display:block!important;width:100%;max-width:none;margin:0;padding:0 0 88px;background:transparent}
+body.manager-mode #dashboard.manager-shell.hidden{display:none!important}
+body.manager-mode .manager-topbar{height:76px;min-height:76px;margin:0 -14px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(110deg,#00372a,#00533d);border:0;border-bottom:2px solid #19c89a;border-radius:0;box-shadow:none;position:relative;z-index:2}
+body.manager-mode .manager-brand{display:flex;align-items:center;gap:9px;color:#fff;font:800 19px/1 system-ui,sans-serif;white-space:nowrap}
+body.manager-mode .manager-logo{width:43px;height:43px;display:grid;place-items:center;border:2px solid #21d1a0;border-radius:50% 50% 50% 13px;background:transparent;color:#35d8ad;font:28px Georgia}
+body.manager-mode .manager-top-actions{display:flex;align-items:center;gap:8px}
+body.manager-mode .manager-panel-badge{padding:6px 8px;border:1px solid #24c99a;border-radius:9px;color:#e7fff7;font:600 10px system-ui;white-space:nowrap}
+body.manager-mode .manager-bell{position:relative;width:31px;height:34px;display:grid;place-items:center;color:#fff;font-size:21px}
+body.manager-mode .manager-bell b{position:absolute;right:-3px;top:-4px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#ed3e47;color:#fff;font:800 10px system-ui}
+body.manager-mode .manager-avatar{width:35px;height:35px;border:0;border-radius:50%;background:#fff;color:#1a4d3b;font-size:19px;box-shadow:inset 0 0 0 5px #e5f1eb}
+body.manager-mode .manager-content{padding:12px 0 12px}
+body.manager-mode .manager-restaurant{height:91px;display:flex;align-items:center;gap:13px;padding:11px 13px;background:#fff;border:1px solid #e1e8e5;border-radius:18px;box-shadow:0 4px 13px #173b2d0b}
+body.manager-mode .manager-restaurant-thumb{width:65px;height:65px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:13px;background:#e6eee8;font-size:27px}
+body.manager-mode .manager-restaurant-thumb img{width:100%;height:100%;object-fit:cover}
+body.manager-mode .manager-restaurant-info{min-width:0;display:flex;flex:1;flex-direction:column;gap:6px}
+body.manager-mode .manager-restaurant-info b{font:800 16px system-ui;color:#101d18}
+body.manager-mode .manager-restaurant-info span{font:12px system-ui;color:#69756f}
+body.manager-mode .manager-chevron{font:24px system-ui;color:#111}
+body.manager-mode .manager-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0 14px}
+body.manager-mode .manager-stat{height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 3px;background:#fff;border:1px solid #e3e9e6;border-radius:18px;box-shadow:0 4px 13px #173b2d0a}
+body.manager-mode .manager-stat b{font:850 25px system-ui;color:#111}
+body.manager-mode .manager-stat small{font:600 11px system-ui;color:#626e68;text-align:center;line-height:1.2}
+body.manager-mode .stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;font:800 21px system-ui}
+body.manager-mode .stat-icon.blue{background:#e8f1ff;color:#1675d1}
+body.manager-mode .stat-icon.green{background:#ddf6e9;color:#14975a}
+body.manager-mode .stat-icon.amber{background:#fff1d6;color:#e59a13}
+body.manager-mode .stat-icon.red{background:#fde7e8;color:#d43a42}
+body.manager-mode .manager-review-section{padding:0;margin:0;background:transparent;border:0;box-shadow:none}
+body.manager-mode .manager-tabs{display:grid;grid-template-columns:1.12fr 1.08fr .95fr;gap:7px;margin:0 0 12px;padding:0}
+body.manager-mode .manager-tabs .btn{height:47px;min-width:0;padding:6px 5px;border:1px solid #e0e6e3;border-radius:14px;background:#f5f7f8;color:#202d27;font:700 11px system-ui;white-space:normal;box-shadow:0 2px 5px #193b2c08}
+body.manager-mode .manager-tabs .btn.active{background:#07845a;border-color:#07845a;color:#fff;box-shadow:0 3px 9px #07845a20}
+body.manager-mode #list{padding:0 0 12px;color:#63716a}
+body.manager-mode #list .manager-review{display:block;margin:10px 0;padding:14px 13px 12px;border:1px solid #e5ebe8;border-radius:20px;background:#fff;box-shadow:0 4px 13px #173b2d0b}
+body.manager-mode #list .manager-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+body.manager-mode #list .manager-review-head b{font:800 15px system-ui;color:#0874b9}
+body.manager-mode #list .manager-review .small{margin-top:4px;font:11px system-ui;color:#68756f}
+body.manager-mode #list .manager-review p{margin:8px 0 10px;font:14px/1.4 system-ui;color:#151d19}
+body.manager-mode #list .manager-review .tag{padding:4px 8px;border-radius:18px;font:700 10px system-ui}
+body.manager-mode #list .manager-actions{display:grid;grid-template-columns:1fr 1fr .72fr;gap:7px;padding:0;border:0}
+body.manager-mode #list .manager-actions .btn{height:43px;min-width:0;padding:6px 4px;border-radius:12px;font:750 11px system-ui;white-space:normal}
+body.manager-mode #list .manager-actions .btn:not(.secondary):not(.danger){background:#07875b;border:1px solid #07875b;color:white}
+body.manager-mode #list .manager-actions .btn.secondary{background:#fff4df;border:1px solid #f2d28f;color:#98600a}
+body.manager-mode #list .manager-actions .btn.danger{background:#fff0ef;border:1px solid #f4bfc2;color:#c22e39}
+body.manager-mode .manager-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:760px;height:76px;margin:0 auto;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:#fff;border-top:1px solid #e3eae6;border-radius:19px 19px 0 0;box-shadow:0 -5px 18px #183e2c0b}
+body.manager-mode .manager-nav-item{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;color:#17241e;font:650 10px system-ui}
+body.manager-mode .manager-nav-item span{width:31px;height:31px;display:grid;place-items:center;font:24px system-ui}
+body.manager-mode .manager-nav-item.active{color:#07855b}
+body.manager-mode .manager-nav-item.active span{border-radius:50%;background:#e4f6eb}
+@media(max-width:390px){
+ body.manager-mode .wrap{padding-left:10px!important;padding-right:10px!important}
+ body.manager-mode .manager-topbar{margin:0 -10px;padding:0 10px}
+ body.manager-mode .manager-brand{font-size:16px}
+ body.manager-mode .manager-logo{width:37px;height:37px;font-size:23px}
+ body.manager-mode .manager-panel-badge{font-size:9px;padding:5px 6px}
+ body.manager-mode .manager-stat-grid{gap:5px}
+ body.manager-mode .manager-stat{height:124px}
+ body.manager-mode .manager-stat b{font-size:22px}
+ body.manager-mode .manager-stat small{font-size:9px}
+ body.manager-mode .manager-tabs{gap:5px}
+ body.manager-mode .manager-tabs .btn{font-size:9px}
+ body.manager-mode #list .manager-actions{gap:5px}
+ body.manager-mode #list .manager-actions .btn{font-size:9px}
+}
+
+
+.manager-staff-email{display:none!important}
+
+/* V16 FINAL PASS — standalone manager workspace, aligned to the supplied right-side reference */
+html:has(body.manager-mode),body.manager-mode{background:#f3f6f5!important}
+body.manager-mode{margin:0!important;min-height:100vh!important;overflow-x:hidden!important}
+body.manager-mode .wrap{display:block!important;width:100%!important;max-width:760px!important;min-height:100vh!important;margin:0 auto!important;padding:0 14px 0!important;background:#f3f6f5!important}
+body.manager-mode .wrap>header.top,body.manager-mode .wrap>footer{display:none!important}
+body.manager-mode #dashboard.manager-shell{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:0 0 94px!important;background:#f3f6f5!important;overflow:visible!important}
+body.manager-mode #dashboard.manager-shell.hidden{display:none!important}
+body.manager-mode #dashboard .manager-topbar{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:auto!important;height:76px!important;min-height:76px!important;margin:0 -14px!important;padding:0 15px!important;background:linear-gradient(110deg,#003629 0%,#00543d 100%)!important;border:0!important;border-bottom:2px solid #24c99a!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;z-index:2!important}
+body.manager-mode #dashboard .manager-brand{display:flex!important;align-items:center!important;gap:9px!important;white-space:nowrap!important;color:#fff!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:-.5px!important}
+body.manager-mode #dashboard .manager-logo{display:grid!important;place-items:center!important;flex:none!important;width:43px!important;height:43px!important;border:2px solid #24d1a0!important;border-radius:50% 50% 50% 13px!important;background:transparent!important;color:#3cdbb0!important;font:27px Georgia!important}
+body.manager-mode #dashboard .manager-top-actions{display:flex!important;align-items:center!important;gap:8px!important;flex:none!important}
+body.manager-mode #dashboard .manager-panel-badge{display:inline-block!important;padding:6px 8px!important;border:1px solid #2bc99c!important;border-radius:9px!important;background:transparent!important;color:#e8fff7!important;font:600 10px system-ui!important;white-space:nowrap!important}
+body.manager-mode #dashboard .manager-bell{position:relative!important;display:grid!important;place-items:center!important;width:30px!important;height:34px!important;color:#fff!important;font-size:21px!important}
+body.manager-mode #dashboard .manager-bell b{position:absolute!important;top:-4px!important;right:-4px!important;display:grid!important;place-items:center!important;width:18px!important;height:18px!important;border-radius:50%!important;background:#ed414a!important;color:#fff!important;font:800 10px system-ui!important}
+body.manager-mode #dashboard .manager-avatar{display:grid!important;place-items:center!important;flex:none!important;width:36px!important;height:36px!important;border:0!important;border-radius:50%!important;background:#f8fffb!important;color:#164c38!important;font-size:18px!important;box-shadow:inset 0 0 0 5px #e5f2eb!important}
+body.manager-mode #dashboard .manager-staff-email{display:none!important}
+body.manager-mode #dashboard .manager-content{display:block!important;width:100%!important;margin:0!important;padding:12px 0 14px!important}
+body.manager-mode #dashboard .manager-restaurant{display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;height:91px!important;margin:0!important;padding:10px 13px!important;border:1px solid #e1e9e5!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 14px #183b2b0b!important}
+body.manager-mode #dashboard .manager-restaurant-thumb{display:grid!important;place-items:center!important;flex:none!important;width:65px!important;height:65px!important;overflow:hidden!important;border-radius:13px!important;background:#e6eee8!important;font-size:27px!important}
+body.manager-mode #dashboard .manager-restaurant-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.manager-mode #dashboard .manager-restaurant-info{display:flex!important;flex:1!important;flex-direction:column!important;gap:6px!important;min-width:0!important}
+body.manager-mode #dashboard .manager-restaurant-info b{color:#111e18!important;font:800 16px system-ui!important}
+body.manager-mode #dashboard .manager-restaurant-info span{color:#69766f!important;font:12px system-ui!important}
+body.manager-mode #dashboard .manager-chevron{color:#18231e!important;font:24px system-ui!important}
+body.manager-mode #dashboard .manager-stat-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;width:100%!important;margin:12px 0 14px!important}
+body.manager-mode #dashboard .manager-stat{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:136px!important;min-width:0!important;padding:9px 3px!important;border:1px solid #e3eae6!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 14px #173b2d09!important;text-align:center!important}
+body.manager-mode #dashboard .manager-stat b{color:#101a15!important;font:850 25px system-ui!important}
+body.manager-mode #dashboard .manager-stat small{color:#606e67!important;font:600 11px system-ui!important;line-height:1.2!important}
+body.manager-mode #dashboard .stat-icon{display:grid!important;place-items:center!important;width:37px!important;height:37px!important;border-radius:50%!important;font:800 21px system-ui!important}
+body.manager-mode #dashboard .stat-icon.blue{background:#e8f1ff!important;color:#1675d1!important}
+body.manager-mode #dashboard .stat-icon.green{background:#ddf6e9!important;color:#14975a!important}
+body.manager-mode #dashboard .stat-icon.amber{background:#fff1d6!important;color:#e59a13!important}
+body.manager-mode #dashboard .stat-icon.red{background:#fde7e8!important;color:#d43a42!important}
+body.manager-mode #dashboard .manager-review-section{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.manager-mode #dashboard .manager-tabs{display:grid!important;grid-template-columns:1.08fr 1.08fr .95fr!important;align-items:stretch!important;gap:7px!important;width:100%!important;margin:0 0 12px!important;padding:0!important}
+body.manager-mode #dashboard .manager-tabs .btn{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;height:47px!important;margin:0!important;padding:5px 4px!important;border:1px solid #e0e7e3!important;border-radius:14px!important;background:#f5f7f8!important;color:#26332d!important;font:700 11px/1.15 system-ui!important;white-space:normal!important;box-shadow:0 2px 5px #193b2c08!important}
+body.manager-mode #dashboard .manager-tabs .btn.active{background:#07845a!important;border-color:#07845a!important;color:#fff!important;box-shadow:0 3px 9px #07845a20!important}
+body.manager-mode #dashboard #list{display:block!important;width:100%!important;min-height:70px!important;padding:0 0 12px!important;color:#66746d!important;font:14px system-ui!important}
+body.manager-mode #dashboard #list .manager-review{display:block!important;width:100%!important;margin:10px 0!important;padding:14px 13px 12px!important;border:1px solid #e5ebe8!important;border-radius:19px!important;background:#fff!important;box-shadow:0 4px 14px #173b2d0b!important}
+body.manager-mode #dashboard #list .manager-review-head{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important}
+body.manager-mode #dashboard #list .manager-review-head b{color:#0874b9!important;font:800 15px system-ui!important}
+body.manager-mode #dashboard #list .manager-review .small{margin-top:4px!important;color:#68756f!important;font:11px/1.35 system-ui!important}
+body.manager-mode #dashboard #list .manager-review p{margin:9px 0 10px!important;color:#17221c!important;font:14px/1.4 system-ui!important;overflow-wrap:anywhere!important}
+body.manager-mode #dashboard #list .manager-review .tag{padding:4px 8px!important;border-radius:18px!important;font:700 10px system-ui!important;white-space:nowrap!important}
+body.manager-mode #dashboard #list .manager-actions{display:grid!important;grid-template-columns:1fr 1fr .72fr!important;gap:7px!important;margin:0!important;padding:0!important;border:0!important}
+body.manager-mode #dashboard #list .manager-actions .btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:43px!important;margin:0!important;padding:6px 4px!important;border-radius:12px!important;font:750 11px/1.15 system-ui!important;white-space:normal!important}
+body.manager-mode #dashboard #list .manager-actions .btn:not(.secondary):not(.danger){border:1px solid #07875b!important;background:#07875b!important;color:#fff!important}
+body.manager-mode #dashboard #list .manager-actions .btn.secondary{border:1px solid #f2d28f!important;background:#fff4df!important;color:#98600a!important}
+body.manager-mode #dashboard #list .manager-actions .btn.danger{border:1px solid #f4bfc2!important;background:#fff0ef!important;color:#c22e39!important}
+body.manager-mode #dashboard .manager-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:20!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;width:100%!important;max-width:760px!important;height:76px!important;margin:0 auto!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;border:1px solid #e3eae6!important;border-bottom:0!important;border-radius:19px 19px 0 0!important;background:#fff!important;box-shadow:0 -5px 18px #183e2c0b!important}
+body.manager-mode #dashboard .manager-nav-item{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:2px!important;min-width:0!important;color:#17241e!important;font:650 10px system-ui!important}
+body.manager-mode #dashboard .manager-nav-item span{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;font:24px system-ui!important}
+body.manager-mode #dashboard .manager-nav-item.active{color:#07855b!important}
+body.manager-mode #dashboard .manager-nav-item.active span{border-radius:50%!important;background:#e4f6eb!important}
+@media(max-width:390px){
+ body.manager-mode .wrap{padding-left:10px!important;padding-right:10px!important}
+ body.manager-mode #dashboard .manager-topbar{margin-left:-10px!important;margin-right:-10px!important;padding-left:10px!important;padding-right:10px!important}
+ body.manager-mode #dashboard .manager-brand{gap:7px!important;font-size:16px!important}
+ body.manager-mode #dashboard .manager-logo{width:37px!important;height:37px!important;font-size:23px!important}
+ body.manager-mode #dashboard .manager-top-actions{gap:5px!important}
+ body.manager-mode #dashboard .manager-panel-badge{padding:5px 6px!important;font-size:9px!important}
+ body.manager-mode #dashboard .manager-avatar{width:33px!important;height:33px!important}
+ body.manager-mode #dashboard .manager-stat-grid{gap:5px!important}
+ body.manager-mode #dashboard .manager-stat{height:124px!important}
+ body.manager-mode #dashboard .manager-stat b{font-size:22px!important}
+ body.manager-mode #dashboard .manager-stat small{font-size:9px!important}
+ body.manager-mode #dashboard .manager-tabs{grid-template-columns:1.08fr 1.08fr .95fr!important;gap:5px!important}
+ body.manager-mode #dashboard .manager-tabs .btn{font-size:9px!important}
+ body.manager-mode #dashboard #list .manager-actions{gap:5px!important}
+ body.manager-mode #dashboard #list .manager-actions .btn{font-size:9px!important}
+}
+
+
+.manager-reply-compose{margin:12px 0;padding:11px;border:1px solid #dfe9e3;border-radius:14px;background:#f8fbf9;display:grid;gap:8px}
+.manager-reply-compose textarea{width:100%;min-height:66px;padding:10px;border:1px solid #d8e3dc;border-radius:10px;font:14px/1.4 Arial,sans-serif;resize:vertical;background:#fff;color:#18382a}
+.manager-reply-compose label{display:flex;align-items:center;gap:7px;font:12px Arial,sans-serif;color:#53665c}
+.manager-reply-compose input{width:17px;height:17px;accent-color:#07845a}
+.manager-reply-send{justify-self:end;background:#087a53!important;color:#fff!important;border:1px solid #087a53!important;padding:9px 15px!important;border-radius:10px!important}
+.manager-reply-preview{margin:8px 0;padding:10px 12px;border-left:3px solid #0b9465;border-radius:8px;background:#edf7f1}
+.manager-reply-preview b{font:700 11px Arial,sans-serif;color:#08734f}
+.manager-reply-preview p{margin:5px 0 0!important;font:13px/1.4 Arial,sans-serif!important}
+.public-manager-reply{margin:10px 0 12px 12px;padding:11px 12px;border-left:3px solid #07845a;border-radius:0 12px 12px 0;background:#edf7f1}
+.public-manager-reply-title{font:700 12px Arial,sans-serif;color:#08734f}
+.public-manager-reply-title span{display:inline-block;margin-left:5px;padding:3px 6px;border-radius:9px;background:#d7f0e2;color:#08734f;font:700 9px Arial,sans-serif}
+.public-manager-reply p{margin:6px 0!important;font:13px/1.45 Arial,sans-serif!important;color:#243b30}
+.public-manager-reply small{font:10px Arial,sans-serif;color:#718078}
+
+</style><style id="v20-customer-cleanup">
+.customer-note{display:flex;align-items:center;gap:12px;margin:20px 22px 16px;padding:13px 15px;background:#f0f5ed;border:1px solid #dce6d9;border-radius:16px;color:#06432f}
+.customer-note>span{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#e7c66c;color:#06432f;font-size:22px}
+.customer-note strong{display:block;font-size:16px;line-height:1.3}
+.customer-note small{display:block;margin-top:3px;color:#607168;font-size:12px;line-height:1.4}
+@media(max-width:430px){.customer-note{margin:16px 14px 13px;padding:11px 12px}}
+#publicReviewList.replies-only .review-item:not(:has(.public-manager-reply)){display:none}
+</style>
+
+<style id="v21-bottom-navigation">
+.bottom-nav .nav-item:not(.nav-center){min-height:62px;padding:7px 3px 5px;border-radius:15px;transition:background .18s ease,color .18s ease}
+.bottom-nav .nav-item.active:not(.nav-center){color:#f2d477;background:rgba(232,195,96,.16);box-shadow:inset 0 0 0 1px rgba(232,195,96,.28)}
+.bottom-nav .nav-item.active:not(.nav-center) svg{stroke:#f2d477}
+.bottom-nav .nav-item.active:not(.nav-center) span{font-weight:800}
+.bottom-nav .nav-center{color:#fff}
+@media(max-width:430px){.bottom-nav .nav-item:not(.nav-center){font-size:11px}}
+</style>
+<style id="v25-manager-navigation">
+body.manager-mode #dashboard .manager-nav-item{appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;padding:5px 2px;border-radius:13px}
+body.manager-mode #dashboard .manager-nav-item.active{background:#eef7f0;color:#087a54}
+body.manager-mode #dashboard .manager-nav-item:focus-visible{outline:2px solid #d8b85a;outline-offset:2px}
+.manager-account-panel{position:fixed;z-index:30;left:12px;right:12px;bottom:86px;max-width:736px;margin:0 auto;padding:14px 16px;border:1px solid #dce8df;border-radius:16px;background:#fff;box-shadow:0 8px 28px #123a2b22;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.manager-account-panel[hidden]{display:none}
+.manager-account-panel b,.manager-account-panel small{display:block}
+.manager-account-panel small{margin-top:4px;color:#66766e;font-size:12px}
+.manager-account-panel button{border:1px solid #e8c4bd;background:#fff2ef;color:#a3312c;border-radius:11px;padding:10px 13px;font-weight:750}
+.manager-logout{width:auto!important;min-width:58px!important;height:48px!important;padding:5px 8px!important;border:1px solid #ffffff70!important;border-radius:13px!important;background:#ffffff16!important;color:#fff!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;font-size:11px!important}
+.manager-logout span{font-size:22px;line-height:22px}
+.manager-logout small{font-size:9px;line-height:12px}
+</style>
+<style id="owner-dashboard-design">
+#ownerDashboard.owner-app{padding:0!important;margin:0!important;min-height:100vh;background:#f2f6f7;color:#111b20;display:grid;grid-template-columns:242px minmax(0,1fr);font-family:Inter,system-ui,Arial,sans-serif}
+#ownerDashboard.owner-app.hidden{display:none!important}
+.owner-sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(160deg,#003b2c,#002b22 75%);color:#fff;padding:18px 12px;display:flex;flex-direction:column;min-width:0}
+.owner-brand{height:92px;display:flex;align-items:center;justify-content:center;gap:9px;flex-direction:column;color:#fff;font-size:21px}
+.owner-brand-mark{font-size:35px;color:#37d49a;line-height:1}
+.owner-side-nav{display:grid;gap:7px;margin-top:12px}
+.owner-side-nav button{border:0;background:transparent;color:#edf8f3;border-radius:14px;min-height:48px;text-align:left;padding:9px 13px;font-size:14px;font-weight:650;display:flex;align-items:center;gap:13px;cursor:pointer}
+.owner-side-nav button span{width:24px;font-size:22px;text-align:center}
+.owner-side-nav button.selected,.owner-side-nav button:hover{background:#08724e;color:white}
+.owner-side-nav i,.owner-bell i{margin-left:auto;font-style:normal;background:#ef4444;color:white;border-radius:20px;padding:2px 7px;font-size:11px}
+.owner-sidebar-bottom{margin-top:auto;display:grid;gap:12px}
+.owner-profile{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #28765d;border-radius:15px;background:#ffffff10}
+.owner-profile>span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#087c51;font-size:22px}
+.owner-profile b,.owner-profile small{display:block}.owner-profile b{font-size:12px}.owner-profile small{font-size:11px;color:#b5d9ca;margin-top:3px}
+.owner-logout{border:1px solid #f04444;background:transparent;color:#ff6969;border-radius:12px;padding:11px;font-weight:800;font-size:15px}
+.owner-main{min-width:0}
+.owner-topbar{height:78px;background:#fff;border-bottom:1px solid #e3e9eb;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px}
+.owner-topbar h1{font-size:22px;margin:0;color:#111820;display:flex;align-items:center;gap:12px}.owner-topbar h1 span{color:#e5a900;font-size:29px}
+.owner-top-actions{display:flex;align-items:center;gap:15px}
+.owner-period{border:1px solid #dce4e7;border-radius:14px;padding:11px 14px;color:#24343b;font-size:13px;white-space:nowrap}
+.owner-bell{position:relative;border:0;background:#f7faf9;border-radius:50%;width:43px;height:43px;font-size:23px;color:#006343}
+.owner-bell i{position:absolute;right:-4px;top:-5px}
+.owner-user{width:44px;height:44px;border-radius:50%;background:#00613f;color:#fff;display:grid;place-items:center;font-size:24px}
+.owner-content{padding:18px;max-width:1500px;margin:0 auto}
+.owner-section{display:none}.owner-section.active{display:block}
+.owner-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.owner-kpi{min-height:138px;background:#fff;border:1px solid #e3e9eb;border-radius:22px;box-shadow:0 5px 16px #193a2b08;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.owner-kpi>span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#e5f1ff;color:#0877df;font-size:27px}
+.owner-kpi:nth-child(4)>span{background:#d7f9e8;color:#12a86a}.owner-kpi:nth-child(5)>span{background:#fff1ce;color:#d79a13}.owner-kpi:nth-child(6)>span{background:#ffe5e7;color:#e23e48}
+.owner-kpi.featured{background:#e5f8ef}.owner-kpi.featured>span{background:#c4f5df;color:#008c5c}
+.owner-kpi b{font-size:29px;color:#101820}.owner-kpi small{font-size:14px;color:#41525a}
+.owner-chart-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:14px;margin-top:16px}
+.owner-card{background:#fff;border:1px solid #e0e7e9;border-radius:22px;padding:19px;box-shadow:0 5px 16px #193a2b08;min-width:0}
+.owner-card h2{font-size:19px;margin:0 0 17px;color:#101820}
+.owner-donut-wrap{display:flex;align-items:center;justify-content:space-around;gap:14px;min-height:185px}
+.owner-donut{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#18b86c 0 67%,#1683ef 67% 87%,#f14c50 87% 100%)}
+.owner-donut>div{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.owner-donut b{font-size:30px}.owner-donut small{font-size:13px}
+.owner-legend{display:grid;gap:14px;font-size:13px}.owner-legend div{display:flex;align-items:center;gap:9px}.owner-legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
+.owner-trend svg{width:100%;height:185px;overflow:visible}
+.owner-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.owner-card-heading h2{margin:0 0 14px}
+.owner-add{border:0;background:#08784d;color:#fff;padding:11px 15px;border-radius:12px;font-weight:750}
+.owner-restaurant-card{margin-top:16px}
+.owner-table{width:100%;border-collapse:collapse;font-size:13px}.owner-table th{text-align:left;background:#f5f8f8;color:#283940;padding:12px 9px}.owner-table td{padding:12px 9px;border-top:1px solid #e8eeee}
+.owner-rest-name{display:flex;align-items:center;gap:10px;font-weight:750}.owner-rest-thumb{width:55px;height:50px;object-fit:cover;border-radius:10px;background:#e9efeb}
+.owner-pill{display:inline-block;border-radius:20px;padding:6px 12px;background:#d8f8e7;color:#087a4c;font-weight:750}.owner-pill.pilot{background:#e1efff;color:#1673d5}
+.owner-actions{white-space:nowrap;color:#567069}
+.owner-bottom-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:14px;margin-top:16px}
+.owner-sub-row{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid #edf0f0;font-size:13px}
+.owner-sub-row b{color:#087c4d;font-size:17px}
+.owner-outline{margin-top:15px;border:1px solid #d4e0df;background:#fff;border-radius:12px;padding:10px 14px;color:#08774d;font-weight:700}
+.owner-text-link{border:0;background:none;color:#08774d;font-weight:750}
+.owner-review-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #e9eeee;font-size:12px}
+.owner-review-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e2f9ed;color:#0a9a62;font-size:22px}
+.owner-review-row b,.owner-review-row small{display:block}.owner-review-row small{color:#56656a;margin-top:4px}
+.owner-stars{color:#e7ae16;white-space:nowrap}
+.owner-empty{color:#718087;padding:18px 0;font-size:13px}
+@media(max-width:1050px){#ownerDashboard.owner-app{grid-template-columns:205px minmax(0,1fr)}.owner-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.owner-content{padding:14px}.owner-topbar{padding:0 15px}}
+@media(max-width:700px){#ownerDashboard.owner-app{display:block}.owner-sidebar{position:relative;height:auto;padding:10px 12px}.owner-brand{height:auto;flex-direction:row;justify-content:flex-start;font-size:18px}.owner-brand-mark{font-size:26px}.owner-side-nav{display:flex;overflow-x:auto;margin-top:10px;padding-bottom:3px}.owner-side-nav button{white-space:nowrap;min-height:40px;padding:8px 10px;font-size:12px}.owner-sidebar-bottom{display:none}.owner-topbar{height:64px;padding:0 12px}.owner-topbar h1{font-size:16px}.owner-topbar h1 span{font-size:21px}.owner-period{display:none}.owner-content{padding:10px}.owner-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.owner-kpi{min-height:112px;border-radius:17px}.owner-kpi>span{width:40px;height:40px;font-size:22px}.owner-kpi b{font-size:25px}.owner-kpi small{font-size:12px}.owner-chart-grid,.owner-bottom-grid{grid-template-columns:1fr}.owner-card{padding:14px;border-radius:17px}.owner-donut-wrap{min-height:160px}.owner-donut{width:135px;height:135px}.owner-donut>div{width:88px;height:88px}.owner-table{min-width:620px}.owner-restaurant-card{overflow:auto}.owner-card h2{font-size:17px}.owner-review-row{grid-template-columns:40px minmax(0,1fr) auto}}
+</style>
+<style id="owner-dashboard-polish">
+#ownerPageTitle{color:#15231e!important;font-size:inherit!important}
+.owner-refresh{border:1px solid #dce6e4;background:#f7fbf9;color:#08774d;border-radius:12px;width:42px;height:42px;font-size:25px;cursor:pointer}
+.owner-search{max-width:230px;width:100%;border:1px solid #dbe5e4;border-radius:11px;padding:10px 12px;font:inherit;font-size:13px;outline-color:#0a8758}
+.owner-review-filters{display:flex;gap:9px;margin:10px 0 15px;flex-wrap:wrap}
+.owner-review-filters select{border:1px solid #dbe5e4;border-radius:10px;background:#fff;padding:10px;color:#34443e}
+.owner-manager-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #edf0f0}
+.owner-manager-row>div{flex:1;min-width:0}.owner-manager-row b,.owner-manager-row small{display:block}.owner-manager-row small{font-size:12px;color:#687872;margin-top:4px}
+.owner-manager-avatar{width:40px;height:40px;border-radius:50%;background:#e6f4ed;color:#078151;display:grid;place-items:center;font-size:22px}
+.owner-note{font-size:12px;color:#687872;line-height:1.5;background:#f5f8f7;padding:11px 13px;border-radius:11px}
+.owner-settings-grid{display:grid;gap:12px;max-width:600px}
+.owner-settings-grid>div{padding:13px;border:1px solid #e7eded;border-radius:12px}
+.owner-settings-grid b,.owner-settings-grid small{display:block}.owner-settings-grid small{font-size:13px;color:#64736e;margin-top:4px}
+.owner-logout-inline{justify-self:start;border:1px solid #efb7b3;background:#fff4f2;color:#a52f29;border-radius:11px;padding:10px 15px;font-weight:750}
+.owner-analytics-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.owner-analytics-kpis>div{background:#f4f8f6;border-radius:13px;padding:15px}
+.owner-analytics-kpis small,.owner-analytics-kpis b{display:block}.owner-analytics-kpis small{color:#61716b}.owner-analytics-kpis b{font-size:25px;margin-top:5px}
+.owner-upload-label{display:inline-block;background:#eef8f2;color:#08794e;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.owner-upload-label input{display:none}
+.owner-pill.inactive{background:#fce8e8;color:#b43d3d}
+.owner-table-scroll{overflow-x:auto}
+.owner-review-full{grid-template-columns:44px minmax(0,1fr) auto}
+.owner-notice{padding:14px;border:1px solid #f0dca5;background:#fff9e9;border-radius:12px;color:#765719}
+.owner-topbar h1{min-width:0}
+@media(max-width:700px){.owner-top-actions{gap:7px}.owner-bell,.owner-user{width:36px;height:36px}.owner-refresh{width:36px;height:36px}.owner-search{max-width:100%}.owner-card-heading{align-items:flex-start;flex-wrap:wrap}.owner-analytics-kpis{grid-template-columns:1fr 1fr}.owner-review-filters select{flex:1;min-width:135px}.owner-manager-row .owner-pill{font-size:10px;padding:5px 8px}}
+</style>
+
+<style id="owner-modal-style">
+.owner-modal-backdrop[hidden]{display:none!important}
+.owner-modal-backdrop{position:fixed;inset:0;z-index:1000;background:#001b14a8;display:grid;place-items:center;padding:18px}
+.owner-modal{width:min(100%,440px);background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0003;display:grid;gap:14px}
+.owner-modal h2{margin:0;color:#073d2c}
+.owner-modal label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#35443e}
+.owner-modal input{border:1px solid #dce6e1;border-radius:11px;padding:12px;font:inherit;font-size:14px}
+.owner-modal-actions{display:flex;justify-content:flex-end;gap:9px}
+.owner-form-error{color:#b52c2c;font-size:13px;margin:0}
+.owner-add:disabled{opacity:.65}
+</style>
+<style id="owner-v3-modals">.owner-modal label{display:grid;gap:6px;margin:12px 0;font-weight:650;font-size:13px}.owner-modal input,.owner-modal select{width:100%;padding:12px;border:1px solid #d9e3e3;border-radius:11px;background:#fff;color:#17272a}.owner-modal [hidden]{display:none}.owner-card-heading>div{display:flex;gap:8px;align-items:center}.owner-subscription-table{width:100%;border-collapse:collapse;min-width:650px}.owner-subscription-table th,.owner-subscription-table td{padding:11px;border-bottom:1px solid #e8eeee;text-align:left;font-size:13px}.owner-subscription-scroll{overflow:auto}.owner-form-error{color:#b42318;font-size:13px}.owner-manager-row small{overflow-wrap:anywhere}</style><style id="owner-v4-button-fixes">
+.owner-refresh{cursor:pointer;transition:transform .2s,background .2s}
+.owner-refresh:active{transform:rotate(45deg)}
+.owner-refresh:disabled{opacity:.65;cursor:wait}
+.owner-refresh.is-loading{animation:ownerSpin .8s linear infinite}
+@keyframes ownerSpin{to{transform:rotate(360deg)}}
+.owner-bell{cursor:pointer;position:relative;display:inline-grid;place-items:center}
+.owner-bell:active{transform:scale(.94)}
+.owner-notification-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #e8eeee}
+.owner-notification-item p{margin:5px 0;color:#42535a}
+.owner-notification-item small{color:#75848a}
+.owner-pill.wait{background:#fff1ce;color:#a66d00}
+</style><style id="owner-v5-responsive-navigation">
+body.owner-mode>header.top,body.owner-mode>footer.small{display:none!important}
+body.owner-mode{background:#f2f6f7!important}
+#ownerDashboard.owner-app{width:100%;min-height:100vh;box-sizing:border-box}
+.owner-bottom-nav,.owner-bottom-more{display:none}
+#ownerActionToast{position:fixed;z-index:9999;left:50%;bottom:24px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#003d2c;color:white;padding:11px 17px;border-radius:13px;font-size:13px;box-shadow:0 8px 24px #001c1433;transition:.2s;max-width:90vw;text-align:center}
+#ownerActionToast.show{opacity:1;transform:translate(-50%,0)}
+.owner-refresh{min-width:46px;min-height:44px}
+@media(min-width:1000px){
+ #ownerDashboard.owner-app{grid-template-columns:255px minmax(0,1fr);max-width:none}
+ .owner-sidebar{position:sticky;top:0;height:100vh;overflow-y:auto}
+ .owner-brand{height:100px;flex-direction:row;justify-content:flex-start;padding-left:10px}
+ .owner-side-nav{gap:8px}
+ .owner-side-nav button{min-height:50px;font-size:14px}
+ .owner-topbar{height:82px;padding:0 32px}
+ .owner-content{padding:26px 30px;max-width:1600px}
+ .owner-kpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+ .owner-chart-grid{grid-template-columns:1fr 1.2fr;gap:18px}
+ .owner-bottom-grid{grid-template-columns:.8fr 1.2fr;gap:18px}
+ .owner-bottom-nav,.owner-bottom-more{display:none!important}
+}
+@media(max-width:999px){
+ #ownerDashboard.owner-app{display:block!important;padding-bottom:82px!important}
+ .owner-sidebar{position:relative;top:auto;height:auto;padding:10px 12px}
+ .owner-brand{height:auto;flex-direction:row;justify-content:flex-start;padding:4px 8px;font-size:19px}
+ .owner-brand-mark{font-size:28px}
+ .owner-side-nav{display:flex;overflow-x:auto;gap:5px;margin-top:8px;padding-bottom:5px;scrollbar-width:thin}
+ .owner-side-nav button{flex:0 0 auto;white-space:nowrap;min-height:42px;padding:8px 10px;font-size:12px}
+ .owner-sidebar-bottom{display:none}
+ .owner-topbar{height:auto;min-height:68px;padding:10px 14px}
+ .owner-topbar h1{font-size:17px}
+ .owner-top-actions{gap:7px}
+ .owner-content{padding:12px}
+ .owner-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .owner-kpi{min-height:115px;border-radius:17px}
+ .owner-chart-grid,.owner-bottom-grid{grid-template-columns:1fr}
+ .owner-bottom-nav{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#003d2c;padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #001c1422;border-radius:17px 17px 0 0}
+ .owner-bottom-nav button{border:0;background:transparent;color:#eaf7f1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:53px;border-radius:12px}
+ .owner-bottom-nav button span{font-size:23px;line-height:25px}
+ .owner-bottom-nav button small{font-size:10px;white-space:nowrap}
+ .owner-bottom-nav button.active{background:#08784d;color:#fff}
+ .owner-bottom-more{position:fixed;z-index:1001;display:grid;gap:4px;right:10px;bottom:78px;min-width:190px;background:#fff;border:1px solid #dce8e2;border-radius:15px;padding:9px;box-shadow:0 10px 35px #001c1430}
+ .owner-bottom-more[hidden]{display:none}
+ .owner-bottom-more button{border:0;background:#f5f8f7;text-align:left;padding:12px;border-radius:10px;color:#123b2d;font-weight:650}
+ .owner-table{min-width:650px}
+ .owner-restaurant-card{overflow-x:auto}
+}
+</style><style id="owner-release-polish">
+.owner-toggle-restaurant{border:1px solid #d7e5dd;background:#f1faf5;color:#08784d;border-radius:9px;padding:8px 10px;font-weight:700;white-space:nowrap;cursor:pointer}.owner-toggle-restaurant:disabled{opacity:.55;cursor:wait}
+.owner-table-scroll{width:100%;overflow-x:auto}
+.owner-notification-item{overflow-wrap:anywhere}
+@media(min-width:1000px){.owner-sidebar{z-index:4}.owner-main{min-width:0}.owner-content{width:100%;box-sizing:border-box}}
+</style><style id="owner-modal-mobile-scroll-fix">
+/* Modal content scrolls inside its own viewport; the page behind stays still. */
+.owner-modal-backdrop{
+  position:fixed!important;inset:0!important;
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))!important;
+}
+.owner-modal-backdrop[hidden]{display:none!important}
+.owner-modal{
+  flex:0 0 auto!important;
+  width:min(100%,520px)!important;
+  max-height:calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior:contain!important;
+  margin:auto 0!important;
+  padding:20px 18px calc(18px + env(safe-area-inset-bottom))!important;
+}
+.owner-modal-actions{
+  position:sticky!important;bottom:-1px!important;z-index:3!important;
+  background:#fff!important;padding:12px 0 3px!important;
+  margin-top:4px!important;
+  border-top:1px solid #edf1ef!important;
+}
+@media(max-width:600px){
+ .owner-modal-backdrop{padding:8px 9px calc(12px + env(safe-area-inset-bottom))!important}
+ .owner-modal{max-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;border-radius:18px!important;padding:18px 15px calc(15px + env(safe-area-inset-bottom))!important}
+ .owner-modal-actions{gap:8px!important}
+ .owner-modal-actions button{min-height:46px!important;flex:1 1 0!important}
+}
+</style><style>
+html.owner-modal-open,body.owner-modal-open{overflow:hidden!important;overscroll-behavior:none!important}
+</style><style id="restaurant-approval-workflow">
+.owner-approve-restaurant,.owner-reject-restaurant{border:0;border-radius:9px;padding:8px 10px;font-weight:750;white-space:nowrap;cursor:pointer;margin:2px}
+.owner-approve-restaurant{background:#e5f7ee;color:#08784d}
+.owner-reject-restaurant{background:#fff0ef;color:#b33d3d}
+.owner-approve-restaurant:disabled,.owner-reject-restaurant:disabled{opacity:.55}
+.owner-pill.wait{background:#fff3d8;color:#9a6900}
+</style><style id="manager-reply-clarity">.manager-private-note{display:block;color:#66756e;font-size:12px;line-height:1.45;margin:2px 0 8px}
+.password-input-wrap{position:relative;display:flex;align-items:center;width:100%}
+.password-input-wrap input{width:100%;padding-right:58px!important;box-sizing:border-box}
+.password-visibility-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:12px;background:transparent;color:#063f30;font-size:21px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.password-visibility-toggle:focus-visible{outline:2px solid #c9a84a;outline-offset:2px}
+.password-visibility-toggle .eye-icon{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.password-visibility-toggle.is-hidden .eye-icon:after{content:"";}
+</style></head><body><main class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">♧</span>
+    <span>RestoFeedback<small data-i18n="brandSub">Müştəri Rəyləri və Təklif Sistemi</small></span>
+  </div>
+  <div class="right">
+    <button class="icon-btn" id="notificationBtn" aria-label="Bildirişlər"><span class="notify-dot" id="notifyDot"></span><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+    <button class="login-btn hidden" id="managerBtn" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2z"/></svg><span data-i18n="login">Giriş</span></button>
+    <button class="icon-btn" id="menuBtn" aria-label="Menyu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+<section id="customer">
+  <section class="hero">
+    <div class="eyebrow">RESTOFEEDBACK</div>
+    <svg class="mountain" viewBox="0 0 240 76" aria-hidden="true" style="width:220px;height:70px;stroke:#fff;fill:none;stroke-width:4;stroke-linejoin:round"><path d="M8 65 65 18l27 25 35-38 53 58 22-18 30 20M65 18l-8 17 15-7 20 15M127 5l-10 28 18-14 12 21 8-7 27 25"/></svg>
+    <h1 data-i18n="restaurantTitle">Cıdır düzü Restoran</h1>
+    <div class="hero-rule"></div>
+    <div class="hero-sub" data-i18n="heroSub">Rəyiniz bizim üçün dəyərlidir!</div>
+    <div class="feature-glass">
+      <div class="feature"><svg viewBox="0 0 48 48"><path d="M8 34 34 8l6 6-26 26-6-6ZM25 17l6 6M8 8l8 8M5 5l8 8M32 32l8 8M30 35l-5 5M35 30l5-5"/></svg><span data-i18n="feature1">Ləzzətli<br>Mətbəx</span></div>
+      <div class="feature"><svg viewBox="0 0 48 48"><path d="M9 20h30M12 20a12 12 0 0 1 24 0M7 20h34v5H7zM11 25v13h26V25M17 38v-8h14v8"/></svg><span data-i18n="feature2">Keyfiyyətli<br>Xidmət</span></div>
+      <div class="feature"><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="7"/><circle cx="9" cy="19" r="5"/><circle cx="39" cy="19" r="5"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13M1 38c0-6 3-10 9-11M47 38c0-6-3-10-9-11"/></svg><span data-i18n="feature3">Sizin<br>Rəyiniz</span></div>
+      <div class="feature"><svg viewBox="0 0 48 48"><path d="M7 39V25h7v14zM21 39V12h7v27zM35 39V5h7v34z"/></svg><span data-i18n="feature4">Daimi<br>İnkişaf</span></div>
+    </div>
+  </section>
+
+  <form class="card" id="feedbackForm">
+    <h2 data-i18n="feedbackTitle">Rəyinizi bildirin</h2>
+    <p class="intro-copy" data-i18n="feedbackIntro">Təcrübənizi bizimlə paylaşın və xidmətin daha da yaxşılaşmasına kömək edin.</p>
+    <div class="gold-divider"></div>
+    <div class="category-grid">
+      <button type="button" class="category-card thanks active" data-kind="Təşəkkür">
+        <svg viewBox="0 0 64 64"><path d="M22 29V18c0-5 7-8 10-3l2 10h13c5 0 7 4 6 8l-4 19c-1 4-4 6-8 6H25c-4 0-7-2-9-5l-5-8V31c0-3 2-5 5-5h6zM11 31H5v24h8V31z"/></svg>
+        <strong data-i18n="thanks">Təşəkkür</strong><span data-i18n="thanksDesc">Bəyəndiyiniz məqamları paylaşın</span>
+      </button>
+      <button type="button" class="category-card suggest" data-kind="Təklif">
+        <svg viewBox="0 0 64 64"><path d="M23 43c0-6-9-10-9-21a18 18 0 0 1 36 0c0 11-9 15-9 21zM23 48h18M25 54h14M28 59h8M25 20c0-5 3-8 7-8"/></svg>
+        <strong data-i18n="suggest">Təklif</strong><span data-i18n="suggestDesc">Yaxşılaşma üçün fikirlərinizi bildirin</span>
+      </button>
+      <button type="button" class="category-card complaint" data-kind="Şikayət">
+        <svg viewBox="0 0 64 64"><path d="M8 27h12l30-13v38L20 39H8zM20 39l6 16h10l-7-19M50 25l8-7M51 38l8 7"/></svg>
+        <strong data-i18n="complaint">Şikayət</strong><span data-i18n="complaintDesc">Narazı qaldığınız halları qeyd edin</span>
+      </button>
+    </div>
+    <button type="button" class="cta" id="focusFeedback"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16zM13 6l5 5"/></svg><span data-i18n="giveFeedback">Rəy bildirmək</span></button>
+    <div class="review-note" data-i18n="moderationNote">Müraciətiniz administrator tərəfindən yoxlanılacaq.</div>
+    <input type="hidden" id="kind" value="Təşəkkür">
+    <div class="field"><label for="message" data-i18n="yourReview">Rəyiniz</label><textarea id="message" required maxlength="2000" placeholder="Fikrinizi yazın..." data-i18n-placeholder="messagePlaceholder"></textarea></div>
+    <div class="field"><label data-i18n="rating">Qiymətləndirməniz</label><div class="rating-stars" id="ratingStars" role="radiogroup" aria-label="1–5 ulduz">
+      <button type="button" data-rating="1" aria-label="1 ulduz">★</button><button type="button" data-rating="2" aria-label="2 ulduz">★</button><button type="button" data-rating="3" aria-label="3 ulduz">★</button><button type="button" data-rating="4" aria-label="4 ulduz">★</button><button type="button" data-rating="5" aria-label="5 ulduz">★</button>
+    </div><div class="rating-label" id="ratingLabel" data-i18n="chooseRating">Ulduz seçin</div></div>
+    <div class="field"><label for="name" data-i18n="nameOptional">Adınız (istəyə bağlı)</label><input id="name" maxlength="80" placeholder="Anonim göndərmək üçün boş saxlayın" data-i18n-placeholder="namePlaceholder"></div>
+    <div class="field"><label for="phone" data-i18n="phoneOptional">Telefon nömrəsi (istəyə bağlı)</label><input id="phone" type="tel" maxlength="30" placeholder="Məsələn, +994..." data-i18n-placeholder="phonePlaceholder"></div>
+    <div class="field"><label data-i18n="visibility">Rəy kimlərə görünsün?</label><label class="choice"><input type="radio" name="visibility" value="Məxfi"> <span data-i18n="private">Yalnız restorana (məxfi)</span></label><label class="choice"><input type="radio" name="visibility" value="Açıq" checked> <span data-i18n="public">Hamıya açıq (administrator yoxladıqdan sonra)</span></label></div>
+    <label class="choice"><input type="checkbox" id="consent" required> <span data-i18n="consent">Məlumatlarımın rəyimin cavablandırılması üçün işlənməsinə razıyam.</span></label>
+    <button class="btn full" type="submit"><svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg><span data-i18n="submitReview">Rəyi göndər</span></button>
+    <div class="ok" id="submitOk" data-i18n="submitOk">Rəyiniz göndərildi. Təşəkkür edirik!</div><div class="err" id="submitErr"></div>
+  </form>
+
+  <div class="customer-note">
+    <span aria-hidden="true">✦</span>
+    <div><strong data-i18n="guestIdeas">Qonaqların fikirləri</strong><small data-i18n="guestIdeasDesc">Rəyləri oxuyun və restoranın cavabları ilə tanış olun.</small></div>
+  </div>
+  <div hidden aria-hidden="true"><span id="totalCount">0</span><span id="approvedCount">0</span><span id="pendingCount">0</span></div>
+
+  <div class="section-heading"><h2><span class="star">★</span><span data-i18n="latestReviews">Son rəylər</span></h2><button type="button" id="allReviewsBtn" data-i18n="seeAll">Hamısına bax →</button></div>
+  <section class="card" id="publicReviews"><h2 data-i18n="customerReviews">Müştəri rəyləri</h2><div id="publicReviewList" class="muted" data-i18n="loadingReviews">Rəylər yüklənir...</div></section>
+  <section class="card" id="stats"><h2>Rəy statistikası</h2><div class="stats-details"><div>Ümumi rəylər: <b id="totalCountOld">0</b></div><div>Gözləyən: <b id="pendingCountOld">0</b></div><div>Təsdiqlənən: <b id="approvedCountOld">0</b></div><div>Rədd edilən: <b id="rejectedCount">0</b></div></div></section>
+</section>
+<div class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-scroll="customer"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/></svg><span data-i18n="home">Əsas səhifə</span></button>
+  <button class="nav-item" data-scroll="publicReviews"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/></svg><span data-i18n="reviews">Rəylər</span></button>
+  <button class="nav-item nav-center" id="bottomGive"><span class="circle"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16zM13 6l5 5"/></svg><span data-i18n="giveShort">Rəy bildir</span></span></button>
+  <button class="nav-item" id="officialRepliesBtn"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 13h5"/></svg><span data-i18n="officialReplies">Rəsmi cavablar</span></button>
+  <button class="nav-item" id="aboutBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span data-i18n="about">Haqqında</span></button>
+</div>
+<div class="modal-backdrop" id="menuBackdrop"><div class="pop-panel language-panel"><div class="language-panel-head"><h3 data-i18n="language">Dil seçimi</h3><button type="button" class="language-close" id="closeLanguage" aria-label="Close">×</button></div><button data-lang="az">🇦🇿 Azərbaycan dili</button><button data-lang="en">🇬🇧 English</button><button data-lang="ru">🇷🇺 Русский</button></div></div>
+<div class="modal-backdrop" id="loginBackdrop"><div class="pop-panel"><h3 data-i18n="loginOptions">Giriş seçimi</h3><button id="managerOption" data-i18n="managerLogin">Menecer girişi</button><button id="ownerOption" data-i18n="ownerLogin">Platforma sahibi girişi</button></div></div>
+<div class="modal-backdrop" id="noticeBackdrop"><div class="pop-panel"><h3 data-i18n="notifications">Bildirişlər</h3><p data-i18n="noNotifications">Hazırda yeni bildiriş yoxdur.</p><button id="closeNotice" data-i18n="close">Bağla</button></div></div>
+<section id="login" class="hidden"><section class="hero"><div class="eyebrow">RESTOFEEDBACK · STAFF ACCESS</div><h1>Menecer girişi</h1><div>Yalnız səlahiyyətli restoran əməkdaşları üçün.</div></section><form class="card" id="loginForm"><div class="field"><label for="email">E-poçt</label><input id="email" type="email" required autocomplete="username"></div><div class="field password-field"><label for="password">Şifrə</label><div class="password-input-wrap"><input id="password" type="password" required autocomplete="current-password"><button type="button" class="password-visibility-toggle" id="toggleLoginPassword" aria-label="Şifrəni göstər" aria-pressed="false" title="Şifrəni göstər"><svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-4 4.7M6.2 6.3C3.5 8.1 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div><button class="btn full">Daxil ol</button><div class="err" id="loginErr"></div><button type="button" id="forgotPassword" class="btn secondary">Şifrəni unutdum?</button></form></section>
+<section id="reset" class="hidden">
+<section class="hero">
+<h2>Yeni şifrə təyin edin</h2>
+</section>
+<form class="card" id="resetForm">
+<div class="field">
+<label>Yeni şifrə</label>
+<input id="newPassword" type="password" minlength="8" required>
+</div>
+<button class="btn full" type="submit">Şifrəni yenilə</button>
+<div class="ok" id="resetOk"></div>
+<div class="err" id="resetErr"></div>
+</form>
+</section>
+  <section id="dashboard" class="hidden manager-shell">
+  <header class="manager-topbar">
+    <div class="manager-brand"><span class="manager-logo">♧</span><span>RestoFeedback</span></div>
+    <div class="manager-top-actions">
+      <span class="manager-panel-badge">Menecer paneli</span>
+      <span class="manager-bell" aria-label="Bildirişlər">♧<b>3</b></span>
+      <button class="manager-avatar manager-logout" id="logout" aria-label="Hesabdan çıxış et" title="Hesabdan çıxış et"><span aria-hidden="true">↪</span><small>Çıxış</small></button>
+    </div>
+  </header>
+  <span id="staffEmail" class="manager-staff-email" aria-hidden="true"></span>
+  <main class="manager-content">
+    <section class="manager-restaurant">
+      <div class="manager-restaurant-thumb" id="managerRestaurantThumb">🍽️</div>
+      <div class="manager-restaurant-info"><b id="managerRestaurantName">Cıdır düzü restoran</b><span id="managerRestaurantAddress">⌖ Bakı, Əhməd Rəcəbli 301</span></div>
+      <span class="manager-chevron">⌄</span>
+    </section>
+    <section class="manager-stat-grid">
+      <article class="manager-stat"><span class="stat-icon blue">▱</span><b id="mgrTotal">—</b><small>Ümumi rəy</small></article>
+      <article class="manager-stat"><span class="stat-icon green">✓</span><b id="mgrApproved">—</b><small>Təsdiqlənib</small></article>
+      <article class="manager-stat"><span class="stat-icon amber">◷</span><b id="mgrPending">—</b><small>Gözləyir</small></article>
+      <article class="manager-stat"><span class="stat-icon red">×</span><b id="mgrRejected">—</b><small>Rədd edilib</small></article>
+    </section>
+    <section class="manager-review-section">
+      <div class="tabs manager-tabs">
+        <button class="btn secondary active" data-filter="pending">◷ Gözləyən (<span id="tabPendingCount">—</span>)</button>
+        <button class="btn secondary" data-filter="approved">✓ Təsdiqlənən (<span id="tabApprovedCount">—</span>)</button>
+        <button class="btn secondary" data-filter="rejected">⊗ Rədd edilən (<span id="tabRejectedCount">—</span>)</button>
+      </div>
+      <div id="list" class="muted">Rəylər yüklənir...</div>
+    </section>
+  </main>
+  <nav class="manager-bottom-nav" aria-label="Menecer menyusu">
+    <button type="button" class="manager-nav-item active" data-manager-nav="home"><span>⌂</span>İdarəetmə</button>
+    <button type="button" class="manager-nav-item" data-manager-nav="reviews"><span>▢</span>Rəylər</button>
+    <button type="button" class="manager-nav-item" data-manager-nav="stats"><span>▥</span>Statistika</button>
+    <button type="button" class="manager-nav-item" data-manager-nav="account"><span>♙</span>Hesab</button>
+  </nav>
+  <section class="manager-account-panel" id="managerAccountPanel" hidden>
+    <div><b>Hesab məlumatları</b><small id="managerAccountEmail">Menecer hesabı</small></div>
+    <button type="button" id="managerAccountLogout">↪ Çıxış et</button>
+  </section>
+</section>
+<section id="ownerDashboard" class="owner-app hidden">
+  <aside class="owner-sidebar">
+    <div class="owner-brand"><div class="owner-brand-mark">♧</div><b>RestoFeedback</b></div>
+    <nav class="owner-side-nav">
+      <button class="selected" data-owner-section="overview"><span>⌂</span>İdarəetmə paneli</button>
+      <button data-owner-section="restaurants"><span>♧</span>Restoranlar</button>
+      <button data-owner-section="managers"><span>♙</span>Menecerlər</button>
+      <button data-owner-section="subscriptions"><span>♛</span>Abunəliklər</button>
+      <button data-owner-section="reviews"><span>▢</span>Rəylər (Bütün)</button>
+      <button data-owner-section="analytics"><span>▥</span>Statistika</button>
+      <button data-owner-section="notifications"><span>♧</span>Bildirişlər <i id="ownerNoticeCount">0</i></button>
+      <button data-owner-section="settings"><span>⚙</span>Sistem ayarları</button>
+    </nav>
+    <div class="owner-sidebar-bottom">
+      <div class="owner-profile"><span>●</span><div><b>Platforma sahibi</b><small id="ownerEmail">Hesab</small></div></div>
+      <button class="owner-logout" id="ownerLogout">⇥ Çıxış</button>
+    </div>
+  </aside>
+  <main class="owner-main">
+    <header class="owner-topbar">
+      <h1><span>♛</span> <span id="ownerPageTitle">Platforma sahibi paneli</span></h1>
+      <div class="owner-top-actions"><select class="owner-period" id="ownerPeriod" aria-label="Statistika müddəti"><option value="30">▦ Son 30 gün</option><option value="7">Son 7 gün</option><option value="90">Son 90 gün</option></select>
+      <button type="button" class="owner-refresh" id="ownerRefresh" title="Məlumatları yenilə">↻</button><button type="button" class="owner-bell" id="ownerBellButton" aria-label="Bildirişləri aç" title="Bildirişlər">♧<i id="ownerBellCount">0</i></button><div class="owner-user">●</div></div>
+    </header>
+    <div class="owner-content">
+      <section class="owner-section active" id="ownerOverview">
+        <div class="owner-kpis">
+          <article class="owner-kpi featured"><span>♧</span><b id="ownRestaurants">—</b><small>Aktiv restoran</small></article>
+          <article class="owner-kpi"><span>♙</span><b id="ownManagers">—</b><small>Menecer</small></article>
+          <article class="owner-kpi"><span>▢</span><b id="ownTotal">—</b><small>Ümumi rəy</small></article>
+          <article class="owner-kpi"><span>✓</span><b id="ownApproved">—</b><small>Təsdiqlənib</small></article>
+          <article class="owner-kpi"><span>◷</span><b id="ownPending">—</b><small>Gözləyir</small></article>
+          <article class="owner-kpi"><span>×</span><b id="ownRejected">—</b><small>Rədd edilib</small></article>
+        </div>
+        <div class="owner-chart-grid">
+          <article class="owner-card"><h2>Rəy üzrə bölgü</h2><div class="owner-donut-wrap"><div class="owner-donut" id="ownerDonut"><div><b id="ownerDonutTotal">0</b><small>rəy</small></div></div><div class="owner-legend" id="ownerLegend"></div></div></article>
+          <article class="owner-card"><h2>Rəy dinamikası</h2><div class="owner-trend" id="ownerTrend"></div></article>
+        </div>
+        <article class="owner-card owner-restaurant-card"><div class="owner-card-heading"><h2>♧ &nbsp;Restoranlar</h2><button type="button" class="owner-add" id="ownerAddRestaurant">＋ Yeni restoran əlavə et</button></div><div id="ownerRestaurantList">Yüklənir...</div></article>
+        <div class="owner-bottom-grid">
+          <article class="owner-card"><h2>♛ &nbsp;Abunəliklər</h2><div id="ownerSubscriptions"></div><button class="owner-outline" data-owner-section="subscriptions">Detallara bax →</button></article>
+          <article class="owner-card"><div class="owner-card-heading"><h2>▢ &nbsp;Son rəylər</h2><button class="owner-text-link" data-owner-section="reviews">Hamısına bax →</button></div><div id="ownerRecentReviews">Yüklənir...</div></article>
+        </div>
+      </section>
+      <section class="owner-section" id="ownerRestaurantsSection"><article class="owner-card"><div class="owner-card-heading"><h2>Restoranlar</h2><input class="owner-search" id="ownerRestaurantSearch" placeholder="Restoran axtar..."></div><div id="ownerRestaurantsFull"></div></article></section>
+      <section class="owner-section" id="ownerManagersSection"><article class="owner-card"><div class="owner-card-heading"><h2>Menecerlər</h2><div><input class="owner-search" id="ownerManagerSearch" placeholder="Restoran üzrə axtar..."><button type="button" class="owner-add" id="ownerInviteManager">＋ Menecer dəvət et</button></div></div><p class="owner-note">Dəvət e-poçtla göndərilir. Menecer yalnız təyin edilən restoranın məlumatlarına giriş alır.</p><div id="ownerManagersFull">Menecer siyahısı yüklənir...</div></article></section>
+      <section class="owner-section" id="ownerSubscriptionsSection"><article class="owner-card"><div class="owner-card-heading"><h2>Abunəliklər</h2><button type="button" class="owner-add" id="ownerAddSubscription">＋ Abunəlik yarat</button></div><div id="ownerSubscriptionsFull">Abunəlik məlumatları yüklənir...</div><h3>Ödəniş tarixçəsi</h3><div id="ownerPaymentHistory">Ödəniş tarixçəsi yüklənir...</div><p class="owner-note">Bu mərhələdə plan və ödəniş statusu uçotu aparılır. Kartdan avtomatik pul tutulması provayder hesabı və ayrıca server inteqrasiyası qoşulduqdan sonra aktiv ediləcək.</p></article></section>
+      <section class="owner-section" id="ownerReviewsSection"><article class="owner-card"><div class="owner-card-heading"><h2>Bütün rəylər</h2><input class="owner-search" id="ownerReviewSearch" placeholder="Rəy mətnində axtar..."></div><div class="owner-review-filters"><select id="ownerReviewStatus"><option value="all">Bütün statuslar</option><option value="pending">Gözləyir</option><option value="approved">Təsdiqlənib</option><option value="rejected">Rədd edilib</option></select><select id="ownerReviewKind"><option value="all">Bütün kateqoriyalar</option><option>Təşəkkür</option><option>Təklif</option><option>Şikayət</option></select></div><div id="ownerReviewsFull"></div></article></section>
+      <section class="owner-section" id="ownerAnalyticsSection"><article class="owner-card"><h2>Statistika</h2><div id="ownerAnalyticsFull"></div><div id="ownerAnalyticsByRestaurant"></div></article></section>
+      <section class="owner-section" id="ownerNotificationsSection"><article class="owner-card"><h2>Bildirişlər</h2><p class="owner-note">Bildirişlər real gözləyən rəylər əsasında hazırlanır.</p><div id="ownerNotificationsFull"></div></article></section>
+      <section class="owner-section" id="ownerSettingsSection"><article class="owner-card"><h2>Sistem ayarları</h2><div class="owner-settings-grid"><div><b>Hesab</b><small id="ownerSettingsEmail">—</small></div><div><b>Layihə</b><small>RestoFeedback · Supabase bağlantısı</small></div><div><b>Təhlükəsizlik</b><small>Platforma sahibinin hesabı ilə giriş</small></div><button type="button" class="owner-outline" id="ownerSettingsRefresh">Məlumatları yenilə</button><button type="button" class="owner-logout-inline" id="ownerSettingsLogout">⇥ Çıxış et</button></div></article></section>
+    </div>
+  </main>
+  <nav class="owner-bottom-nav" aria-label="Platforma sahibi menyusu">
+    <button type="button" data-owner-bottom="overview" class="active"><span>⌂</span><small>Ana səhifə</small></button>
+    <button type="button" data-owner-bottom="restaurants"><span>♧</span><small>Restoranlar</small></button>
+    <button type="button" data-owner-bottom="reviews"><span>▤</span><small>Rəylər</small></button>
+    <button type="button" data-owner-bottom="analytics"><span>▥</span><small>Statistika</small></button>
+    <button type="button" id="ownerBottomMore"><span>☰</span><small>Digər</small></button>
+  </nav>
+  <div class="owner-bottom-more" id="ownerBottomMoreMenu" hidden>
+    <button type="button" data-owner-bottom="managers">Menecerlər</button>
+    <button type="button" data-owner-bottom="subscriptions">Abunəliklər</button>
+    <button type="button" data-owner-bottom="notifications">Bildirişlər</button>
+    <button type="button" data-owner-bottom="settings">Sistem ayarları</button>
+    <button type="button" id="ownerBottomLogout">⇥ Çıxış</button>
+  </div>
+<div id="ownerActionToast" role="status" aria-live="polite"></div><div class="owner-modal-backdrop" id="ownerRestaurantModal" hidden><form class="owner-modal" id="ownerRestaurantForm"><h2>Yeni restoran əlavə et</h2><label>Restoran adı<input id="ownerNewRestaurantName" required maxlength="120" placeholder="Məsələn, Yeni restoran"></label><label>Unikal slug<input id="ownerNewRestaurantSlug" required maxlength="120" placeholder="yeni-restoran-baku"></label><p class="owner-note">Yeni restoran əvvəlcə yoxlama gözləyəcək. Platforma sahibi təsdiqlədikdən sonra aktiv olacaq.</p><div class="owner-modal-actions"><button type="button" class="owner-outline" id="ownerCancelRestaurant">Ləğv et</button><button type="submit" class="owner-add" id="ownerSaveRestaurant">Yadda saxla</button></div><p id="ownerRestaurantFormError" class="owner-form-error"></p></form></div></section>
+<div class="owner-modal-backdrop" id="ownerManagerModal" hidden><form class="owner-modal" id="ownerManagerForm"><h2>Menecer dəvət et</h2><label>Menecerin e-poçtu<input id="ownerManagerEmail" type="email" required placeholder="menecer@gmail.com"></label><label>Restoran<select id="ownerManagerRestaurant" required></select></label><label>Rol<select id="ownerManagerRole"><option value="restaurant_manager">Menecer</option><option value="restaurant_admin">Restoran administratoru</option></select></label><p class="owner-note">Menecerə hesabını aktivləşdirmək üçün Supabase dəvət e-poçtu göndəriləcək.</p><div class="owner-modal-actions"><button type="button" class="owner-outline" id="ownerCancelManager">Ləğv et</button><button type="submit" class="owner-add" id="ownerSendManagerInvite">Dəvət göndər</button></div><p id="ownerManagerFormError" class="owner-form-error"></p></form></div>
+<div class="owner-modal-backdrop" id="ownerSubscriptionModal" hidden><form class="owner-modal" id="ownerSubscriptionForm"><h2>Abunəlik yarat / yenilə</h2><label>Restoran<select id="ownerSubscriptionRestaurant" required></select></label><label>Plan adı<input id="ownerPlanName" required value="Pilot"></label><label>Aylıq məbləğ (AZN)<input id="ownerPlanPrice" type="number" min="0" step="0.01" required value="0"></label><label>Status<select id="ownerPlanStatus"><option value="trial">Pilot / sınaq</option><option value="pending_payment">Ödəniş gözləyir</option><option value="active">Aktiv</option><option value="past_due">Gecikib</option><option value="cancelled">Ləğv edilib</option><option value="expired">Bitib</option></select></label><label>Növbəti ödəniş tarixi<input id="ownerNextBilling" type="date"></label><div class="owner-modal-actions"><button type="button" class="owner-outline" id="ownerCancelSubscription">Ləğv et</button><button type="submit" class="owner-add" id="ownerSaveSubscription">Yadda saxla</button></div><p id="ownerSubscriptionFormError" class="owner-form-error"></p></form></div>
+ <footer class="small" style="text-align:center;padding:16px">RestoFeedback · Hər rəy daha yaxşı xidmət üçün</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+// Add only the Supabase Project URL and publishable key here. Never put a secret/service_role key in browser code.
+const SUPABASE_URL='https://ubppvzekfllgngohglem.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Q9S5k5uj0VWcNO4GcQpVMA_F9bw4xcA';
+const RESTAURANT_SLUG=new URLSearchParams(window.location.search).get('restaurant')||'cidir-duzu-baku';
+let db=null, restaurantId=null, currentFilter='pending', selectedRating=0;
+const $=id=>document.getElementById(id);
+function show(id){['customer','login','dashboard','reset','ownerDashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('bottomNav').classList.toggle('hidden',id!=='customer');document.body.classList.toggle('manager-mode',id==='dashboard');document.body.classList.toggle('owner-mode',id==='ownerDashboard');if(id==='dashboard'||id==='ownerDashboard'){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}}
+function err(id,msg){$(id).textContent=msg;$(id).style.display='block'}
+function clear(id){$(id).style.display='none';$(id).textContent=''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function init(){if(!window.supabase){alert('İnternet bağlantısını yoxlayın.');return}if(SUPABASE_PUBLISHABLE_KEY.startsWith('PASTE_')){alert('Əvvəlcə fayldakı SUPABASE_PUBLISHABLE_KEY sahəsinə öz Publishable key-inizi əlavə edin.');return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);}
+async function applyRestaurantContext(data){
+ restaurantId=data.id;
+ const managerName=$('managerRestaurantName');
+ if(managerName) managerName.textContent=data.name||'Restoran';
+ const box=$('managerRestaurantThumb');
+ if(box){box.innerHTML='';if(data.image_url){const img=document.createElement('img');img.src=data.image_url;img.alt=data.name||'Restoran';box.appendChild(img);}}
+ const customerTitle=document.querySelector('#customer [data-i18n="restaurantTitle"]');
+ if(customerTitle && data.name) customerTitle.textContent=data.name;
+ return data;
+}
+async function getRestaurant(){
+ const {data,error}=await db.from('restaurants').select('id,name,image_url').eq('slug',RESTAURANT_SLUG).eq('is_active',true).eq('approval_status','approved').single();
+ if(error)throw error;
+ return applyRestaurantContext(data);
+}
+async function getRestaurantById(id){
+ if(!id) throw new Error('Bu menecer hesabına restoran təyin edilməyib.');
+ const {data,error}=await db.from('restaurants').select('id,name,image_url').eq('id',id).eq('is_active',true).eq('approval_status','approved').single();
+ if(error)throw error;
+ return applyRestaurantContext(data);
+}
+$('feedbackForm').addEventListener('submit',async e=>{e.preventDefault();clear('submitErr');$('submitOk').style.display='none';try{if(!db)init();if(!restaurantId)await getRestaurant();if(!selectedRating) throw new Error('Zəhmət olmasa 1–5 ulduz seçin.');
+const payload={restaurant_id:restaurantId,kind:$('kind').value,message:$('message').value.trim(),rating:selectedRating,customer_name:$('name').value.trim()||null,customer_phone:$('phone').value.trim()||null,visibility:document.querySelector('input[name="visibility"]:checked').value};const {error}=await db.from('feedback').insert(payload);if(error)throw error;await loadPublicReviews();await loadFeedbackStats();e.target.reset();selectedRating=0;updateRatingStars();document.querySelectorAll('.category-card').forEach(x=>x.classList.toggle('active',x.dataset.kind==='Təşəkkür'));$('kind').value='Təşəkkür';$('submitOk').style.display='block'}catch(ex){err('submitErr','Göndərmək mümkün olmadı: '+(ex.message||'Bağlantını yoxlayın.'))}});
+
+let adminLogoTapCount=0, adminLogoTapTimer=null;
+const brandMark=document.querySelector('.brand .mark');
+if(brandMark){
+ brandMark.style.cursor='pointer';
+ brandMark.setAttribute('aria-label','RestoFeedback');
+ brandMark.addEventListener('click',()=>{
+   adminLogoTapCount++;
+   clearTimeout(adminLogoTapTimer);
+   adminLogoTapTimer=setTimeout(()=>{adminLogoTapCount=0},1800);
+   if(adminLogoTapCount>=5){
+     adminLogoTapCount=0;
+     $('loginBackdrop').classList.add('open');
+   }
+ });
+}
+
+$('managerBtn').onclick=()=>{ $('loginBackdrop').classList.add('open'); };
+$('menuBtn').onclick=()=>{$('menuBackdrop').classList.add('open')};
+$('notificationBtn').onclick=()=>{$('noticeBackdrop').classList.add('open')};
+$('closeNotice').onclick=()=>{$('noticeBackdrop').classList.remove('open')};
+$('managerOption').onclick=()=>{$('loginBackdrop').classList.remove('open');show('login');$('login h1').textContent='Menecer girişi';$('login .hero div').textContent='Yalnız səlahiyyətli restoran əməkdaşları üçün.';init()};
+$('ownerOption').onclick=()=>{$('loginBackdrop').classList.remove('open');show('login');$('login h1').textContent='Platforma sahibi girişi';$('login .hero div').textContent='Yalnız platforma sahibinin girişi üçün.';init()};
+['menuBackdrop','loginBackdrop','noticeBackdrop'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)$(id).classList.remove('open')}));
+$('ownerBtn')?.addEventListener('click',()=>{$('loginBackdrop').classList.add('open')});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();clear('loginErr');try{if(!db)init();const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const {data:p,error:pe}=await db.from('profiles').select('role,restaurant_id').eq('id',data.user.id).single();if(pe)throw pe;if(!['platform_admin','restaurant_manager','restaurant_admin'].includes(p.role))throw new Error('Bu hesabın menecer panelinə giriş icazəsi yoxdur.');if(p.role!=='platform_admin'){await getRestaurantById(p.restaurant_id);} $('staffEmail').textContent=data.user.email;if(p.role==='platform_admin'){
+show('ownerDashboard');
+ await loadOwnerDashboard();
+}else{
+show('dashboard');
+await loadFeedbackStats();
+await loadFeedback();
+ }}catch(ex){err('loginErr',ex.message||'Giriş alınmadı.')}});
+async function loadFeedback(){
+  $('list').textContent='Rəylər yüklənir...';
+  if (!restaurantId) await getRestaurant();
+  let q=db.from('feedback')
+    .select('id,kind,message,customer_name,customer_phone,visibility,moderation_status,status,created_at')
+    .eq('restaurant_id',restaurantId)
+    .order('created_at',{ascending:false});
+  if(currentFilter!=='all') q=q.eq('moderation_status',currentFilter);
+  const {data,error}=await q;
+  if(error){$('list').textContent='Rəyləri yükləmək mümkün olmadı: '+error.message;return}
+  if(!data.length){$('list').textContent='Bu bölmədə rəy yoxdur.';return}
+  const statusLabel={pending:'Yoxlanılmalıdır',approved:'Təsdiqlənib',rejected:'Rədd edilib'};
+  const {data:replyRows,error:replyError}=await db.from('feedback_replies')
+    .select('id,feedback_id,message,is_public,created_at')
+    .in('feedback_id',data.map(x=>x.id))
+    .order('created_at',{ascending:true});
+  if(replyError){$('list').textContent='Cavabları yükləmək mümkün olmadı: '+replyError.message+' — əvvəlcə cavab cədvəlini quraşdırın.';return}
+  const replyMap={};
+  (replyRows||[]).forEach(r=>(replyMap[r.feedback_id]??=[]).push(r));
+  $('list').innerHTML=data.map(x=>`
+    <article class="item manager-review">
+      <div class="manager-review-head">
+        <div><b>${esc(kindLabel(x.kind))} · ${esc(x.customer_name||'Anonim')}</b>
+          <div class="small">${new Date(x.created_at).toLocaleString('az-AZ')} · ${esc(x.visibility)} ${x.customer_phone?'· '+esc(x.customer_phone):''}</div>
+        </div>
+        <span class="tag status-${esc(x.moderation_status)}">${statusLabel[x.moderation_status]||esc(x.moderation_status)}</span>
+      </div>
+      <p>${esc(x.message)}</p>
+      ${(replyMap[x.id]||[]).map(r=>`<div class="manager-reply-preview"><b>${r.is_public?'İctimai menecer cavabı':'Daxili qeyd · müştəriyə göndərilmir'}</b><p>${esc(r.message)}</p></div>`).join('')}
+      <div class="manager-reply-compose"><small class="manager-private-note">Qeyd: ictimai cavab müştərilərə görünür; ictimai seçilməyən mətn hazırda yalnız daxili qeyddir.</small>
+        <textarea rows="2" placeholder="Müştəriyə cavab yazın..." data-reply-text="${x.id}"></textarea>
+        <label><input type="checkbox" data-reply-public="${x.id}" ${x.visibility==='Açıq'&&(x.kind==='Təşəkkür'||x.moderation_status==='approved')?'checked':''}> İctimai cavab (təsdiqlənmiş açıq rəydə görünür)</label>
+        <button class="btn manager-reply-send" data-id="${x.id}" data-action="reply">Cavabı saxla</button>
+      </div>
+      <div class="manager-actions">
+        ${x.moderation_status==='pending'?`
+          <button class="btn" data-id="${x.id}" data-action="status" data-status="approved">✓ Təsdiqlə</button>
+          <button class="btn secondary" data-id="${x.id}" data-action="status" data-status="rejected">Rədd et</button>`:''}
+        ${x.moderation_status==='approved'?`
+          <button class="btn secondary" data-id="${x.id}" data-action="status" data-status="pending">↶ Təsdiqi geri al</button>`:''}
+        ${x.moderation_status==='rejected'?`
+          <button class="btn secondary" data-id="${x.id}" data-action="status" data-status="pending">Yenidən gözləməyə qaytar</button>`:''}
+        <button class="btn danger" data-id="${x.id}" data-action="delete">Sil</button>
+      </div>
+    </article>`).join('');
+
+  $('list').querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.id;
+    if(b.dataset.action==='reply'){
+      const field=$('list').querySelector(`[data-reply-text="${id}"]`);
+      const publicBox=$('list').querySelector(`[data-reply-public="${id}"]`);
+      const message=(field?.value||'').trim();
+      if(!message){alert('Əvvəlcə cavab mətnini yazın.');return}
+      const review=data.find(x=>String(x.id)===String(id));
+      const isPublic=!!publicBox?.checked;
+      if(isPublic&&(!review||review.visibility!=='Açıq'||(review.moderation_status!=='approved'&&review.kind!=='Təşəkkür'))){
+        alert('İctimai cavab yalnız açıq və müştəriyə görünən rəyin altında saxlanıla bilər.');return;
+      }
+      const {error}=await db.from('feedback_replies').insert({feedback_id:id,restaurant_id:restaurantId,message,is_public:isPublic});
+      if(error){alert('Cavab saxlanmadı: '+error.message);return}
+      await loadFeedback();
+      await loadPublicReviews();
+      return;
+    }
+    if(b.dataset.action==='delete'){
+      if(!confirm('Bu rəyi həmişəlik silmək istədiyinizə əminsiniz? Bu əməliyyat geri qaytarılmır.')) return;
+      const {error}=await db.from('feedback').delete().eq('id',id);
+      if(error){alert('Rəyi silmək mümkün olmadı. İcazə siyasətini yoxlamaq lazımdır: '+error.message);return}
+    } else {
+      const nextStatus=b.dataset.status;
+      const promptText=nextStatus==='pending'?'Rəy yenidən yoxlanılma gözləyənlərə qaytarılsın?':nextStatus==='approved'?'Bu rəy təsdiqlənsin?':'Bu rəy rədd edilsin?';
+      if(!confirm(promptText)) return;
+      const {error}=await db.from('feedback').update({moderation_status:nextStatus}).eq('id',id);
+      if(error){alert('Dəyişiklik alınmadı: '+error.message);return}
+    }
+    await loadFeedback();
+    await loadFeedbackStats();
+    await loadPublicReviews();
+  });
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));loadFeedback()});
+
+async function handleLogout() {
+  try {
+    if (!db) init();
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    location.reload();
+  } catch (e) {
+    alert('Çıxış xətası: ' + e.message);
+  }
+}
+
+$('logout').onclick = handleLogout;
+$('ownerLogout').onclick = handleLogout;
+$('managerAccountLogout').onclick=handleLogout;
+const managerNavButtons=[...document.querySelectorAll('[data-manager-nav]')];
+function activateManagerNav(name){
+  managerNavButtons.forEach(b=>b.classList.toggle('active',b.dataset.managerNav===name));
+  $('managerAccountPanel').hidden=name!=='account';
+  if(name==='home') window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='reviews') document.querySelector('.manager-review-section')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(name==='stats') document.querySelector('.manager-stat-grid')?.scrollIntoView({behavior:'smooth',block:'center'});
+  if(name==='account'){
+    const email=$('staffEmail')?.textContent?.trim();
+    $('managerAccountEmail').textContent=email||'Menecer hesabı';
+  }
+}
+managerNavButtons.forEach(b=>b.addEventListener('click',()=>activateManagerNav(b.dataset.managerNav)));
+
+  init();
+ let publicReviewMode='all';
+ async function loadPublicReviews(){
+  const list = $('publicReviewList');
+  try {
+    if (!db) init();
+    if (!restaurantId) await getRestaurant();
+
+    const {data,error} = await db
+      .from('feedback')
+     .select('id,kind,message,rating,customer_name,created_at')
+      .eq('restaurant_id',restaurantId)
+    .or('moderation_status.eq.approved,kind.eq.Təşəkkür')
+.eq('visibility','Açıq')
+      .order('created_at',{ascending:false});
+
+    if(error) throw error;
+
+    if(!data.length){
+      list.textContent=tr('noPublicReviews');
+      return;
+    }
+const voteRows = await Promise.all(data.map(async x => {
+  const { data: v } = await db.rpc('get_vote_counts', {
+    p_feedback_id: x.id
+  });
+  return {
+    ...x,
+    likes: v?.[0]?.likes ?? 0,
+    dislikes: v?.[0]?.dislikes ?? 0
+  };
+}));
+    const {data:publicReplies,error:publicReplyError}=await db.from('feedback_replies')
+      .select('id,feedback_id,message,created_at')
+      .eq('is_public',true)
+      .in('feedback_id',data.map(x=>x.id))
+      .order('created_at',{ascending:true});
+    if(publicReplyError) throw publicReplyError;
+    const publicReplyMap={};
+    (publicReplies||[]).forEach(r=>(publicReplyMap[r.feedback_id]??=[]).push(r));
+    const visibleRows = publicReviewMode === 'replies'
+      ? voteRows.filter(x => (publicReplyMap[x.id] || []).length > 0)
+      : voteRows;
+    if(!visibleRows.length){
+      list.textContent = publicReviewMode === 'replies' ? tr('noPublicReplies') : tr('noPublicReviews');
+      return;
+    }
+    list.innerHTML=visibleRows.map(x=>{
+      const stars=Number(x.rating)||0;
+      const starHtml=Array.from({length:5},(_,i)=>`<span class="${i<stars?'':'empty'}">★</span>`).join('');
+      return `<article class="review-item" data-feedback-id="${x.id}">
+        <div class="review-top"><b class="review-kind">${esc(kindLabel(x.kind))} · ${esc(x.customer_name || tr('anonymous'))}</b><span class="review-time">${new Date(x.created_at).toLocaleString(currentLang==='en'?'en-US':currentLang==='ru'?'ru-RU':'az-AZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</span></div>
+        <p class="review-message">${esc(x.message)}</p>
+        ${(publicReplyMap[x.id]||[]).map(r=>`<div class="public-manager-reply"><div class="public-manager-reply-title">🏪 Cıdır düzü · ${tr("manager")} <span>${tr("officialReply")}</span></div><p>${esc(r.message)}</p><small>${new Date(r.created_at).toLocaleString(currentLang==='en'?'en-US':currentLang==='ru'?'ru-RU':'az-AZ')}</small></div>`).join('')}
+        <div class="review-stars" aria-label="${stars} / 5">${starHtml}</div>
+        <div class="vote-actions"><button type="button" data-vote="1" aria-label="${tr('like')}" title="${tr('like')}">👍 <span>${x.likes}</span></button><button type="button" data-vote="-1" aria-label="${tr('dislike')}" title="${tr('dislike')}">👎 <span>${x.dislikes}</span></button></div>
+      </article>`;
+    }).join('');
+
+  } catch(error) {
+    list.textContent=tr('reviewsLoadError')+' '+error.message;
+  }
+}
+
+loadPublicReviews();
+ // RestoFeedback statistika bolmesi
+ // RestoFeedback statistika
+async function loadFeedbackStats() {
+  try {
+    if (!db) init();
+    if (!restaurantId) await getRestaurant();
+
+    // Statistikalar yalnız seçilmiş restoranın rəyləri üzrə hesablanır.
+    const { data, error } = await db
+      .from('feedback')
+      .select('moderation_status')
+      .eq('restaurant_id', restaurantId);
+
+    if (error) throw error;
+
+    const total = data.length;
+    const approved = data.filter(r => r.moderation_status === 'approved').length;
+    const pending = data.filter(r => r.moderation_status === 'pending').length;
+    const rejected = data.filter(r => r.moderation_status === 'rejected').length;
+
+    $('totalCount').textContent = total;
+    $('approvedCount').textContent = approved;
+    $('pendingCount').textContent = pending;
+    $('rejectedCount').textContent = rejected;
+
+    const mgr = {mgrTotal:total, mgrApproved:approved, mgrPending:pending, mgrRejected:rejected};
+    Object.entries(mgr).forEach(([id,value]) => {
+      const node = $(id);
+      if (node) node.textContent = value;
+    });
+    if ($('tabPendingCount')) $('tabPendingCount').textContent = pending;
+    if ($('tabApprovedCount')) $('tabApprovedCount').textContent = approved;
+    if ($('tabRejectedCount')) $('tabRejectedCount').textContent = rejected;
+  } catch(error) {
+    console.error('Statistika xətası:', error);
+  }
+}
+ loadFeedbackStats();
+ db.channel('feedback-realtime')
+  .on(
+    'postgres_changes',
+    {
+      event: '*',
+      schema: 'public',
+      table: 'feedback'
+    },
+    () => {
+      loadFeedbackStats();
+      loadPublicReviews();
+      if (!$('dashboard').classList.contains('hidden')) loadFeedback();
+    }
+  )
+  .subscribe();
+db.channel('feedback-replies-realtime')
+  .on('postgres_changes',{event:'*',schema:'public',table:'feedback_replies'},()=>{
+    loadPublicReviews();
+    if (!$('dashboard').classList.contains('hidden')) loadFeedback();
+  })
+  .subscribe();
+$('forgotPassword').addEventListener('click', async () => {
+  const email = $('email').value.trim();
+
+  if (!email) {
+    alert('Əvvəlcə e-poçt ünvanınızı yazın.');
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.href.split('?')[0]
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('Şifrə bərpa linki e-poçtunuza göndərildi!');
+  }
+});
+db.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY' && session) {
+    show('reset');
+  }
+});
+// Şifrə yeniləmə bölməsi
+$('resetForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  clear('resetErr');
+  $('resetOk').style.display = 'none';
+
+  try {
+    if (!db) init();
+
+    const password = $('newPassword').value;
+
+    const { error } = await db.auth.updateUser({
+      password: password
+    });
+
+    if (error) throw error;
+ 
+    $('resetOk').textContent = 'Şifrəniz uğurla yeniləndi!';
+    $('resetOk').style.display = 'block';
+    $('resetForm').reset();
+
+  } catch (ex) {
+    err('resetErr', ex.message || 'Xəta baş verdi.');
+  }
+});// RestoFeedback Like / Dislike
+async function castVote(feedbackId, vote) {
+  try {
+    let { data: { session } } = await db.auth.getSession();
+
+    if (!session) {
+      const { error } = await db.auth.signInAnonymously();
+      if (error) throw error;
+    }
+
+    const { error } = await db.rpc('cast_feedback_vote', {
+      p_feedback_id: feedbackId,
+      p_vote: vote
+    });
+
+    if (error) throw error;
+    await loadPublicReviews();
+  } catch (error) {
+    alert('Xəta: ' + error.message);
+  }
+}
+
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('[data-vote]');
+  if (!btn) return;
+
+  const review = btn.closest('[data-feedback-id]');
+  if (!review) return;
+
+  castVote(
+    review.dataset.feedbackId,
+    Number(btn.dataset.vote)
+  );
+});
+  
+
+let ownerCache={restaurants:[],reviews:[],managers:[]};
+function ownerStatusLabel(s){return s==='approved'?'Təsdiqlənib':s==='rejected'?'Rədd edilib':'Gözləyir'}
+function renderOwnerReviews(){
+ const search=($('ownerReviewSearch')?.value||'').toLocaleLowerCase('az');
+ const status=$('ownerReviewStatus')?.value||'all';
+ const kind=$('ownerReviewKind')?.value||'all';
+ const rows=ownerCache.reviews.filter(r=>(status==='all'||r.moderation_status===status)&&(kind==='all'||r.kind===kind)&&(`${r.message||''} ${r.customer_name||''} ${r.kind||''}`).toLocaleLowerCase('az').includes(search));
+ $('ownerReviewsFull').innerHTML=rows.length?rows.map(r=>`<div class="owner-review-row owner-review-full"><span class="owner-review-icon">${r.kind==='Təşəkkür'?'☺':r.kind==='Şikayət'?'☹':'☼'}</span><div><b>${esc(r.kind||'Rəy')} · ${ownerStatusLabel(r.moderation_status)}</b><small>${esc(r.message||'')}</small><small>${esc(ownerCache.restaurants.find(x=>x.id===r.restaurant_id)?.name||'Restoran')} · ${new Date(r.created_at).toLocaleString(currentLang==='en'?'en-US':currentLang==='ru'?'ru-RU':'az-AZ')}</small></div><span class="owner-stars">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</span></div>`).join(''):'<div class="owner-empty">Axtarışa uyğun rəy tapılmadı.</div>';
+}
+function renderOwnerManagers(){
+ const q=($('ownerManagerSearch')?.value||'').toLocaleLowerCase('az');
+ const rows=ownerCache.managers.filter(m=>(ownerCache.restaurants.find(r=>r.id===m.restaurant_id)?.name||'').toLocaleLowerCase('az').includes(q)||m.role.toLocaleLowerCase('az').includes(q));
+ $('ownerManagersFull').innerHTML=rows.length?rows.map(m=>`<div class="owner-manager-row"><span class="owner-manager-avatar">♙</span><div><b>${m.role==='restaurant_admin'?'Restoran administratoru':'Menecer'}</b><small>${esc(ownerCache.restaurants.find(r=>r.id===m.restaurant_id)?.name||'Restoran təyin edilməyib')}</small></div><span class="owner-pill">Aktiv rol</span></div>`).join(''):'<div class="owner-empty">Menecer hesabı tapılmadı.</div>';
+}
+function renderOwnerRestaurants(){
+ const q=($('ownerRestaurantSearch')?.value||'').toLocaleLowerCase('az');
+ const rows=ownerCache.restaurants.filter(r=>(`${r.name} ${r.slug}`).toLocaleLowerCase('az').includes(q));
+ const html=rows.map(r=>`<tr><td><div class="owner-rest-name">${r.image_url?`<img class="owner-rest-thumb" src="${esc(r.image_url)}" alt="">`:'<span class="owner-rest-thumb"></span>'}<span>${esc(r.name)}</span></div></td><td>${esc(r.slug||'')}</td><td><b>${ownerCache.reviews.filter(x=>x.restaurant_id===r.id).length}</b></td><td><span class="owner-pill ${r.approval_status==='pending'?'wait':r.approval_status==='rejected'?'inactive':r.is_active?'':'inactive'}">${r.approval_status==='pending'?'Yoxlama gözləyir':r.approval_status==='rejected'?'Rədd edilib':r.is_active?'Aktiv':'Deaktiv'}</span></td><td><span class="owner-pill pilot">Pilot</span></td><td><label class="owner-upload-label">Şəkli dəyiş<input type="file" accept="image/*" class="restaurant-image-upload" data-id="${r.id}"></label></td><td>${r.approval_status==='pending'?`<button type="button" class="owner-approve-restaurant" data-id="${r.id}">Təsdiqlə</button> <button type="button" class="owner-reject-restaurant" data-id="${r.id}">Rədd et</button>`:r.approval_status==='rejected'?`<button type="button" class="owner-approve-restaurant" data-id="${r.id}">Təsdiqlə</button>`:`<button type="button" class="owner-toggle-restaurant" data-id="${r.id}" data-active="${r.is_active}">${r.is_active?'Deaktiv et':'Aktiv et'}</button>`}</td></tr>`).join('');
+ const table=`<div class="owner-table-scroll"><table class="owner-table"><thead><tr><th>Restoran adı</th><th>Slug</th><th>Rəylər</th><th>Status</th><th>Abunəlik</th><th>Şəkil</th><th>Əməliyyat</th></tr></thead><tbody>${html||'<tr><td colspan="7">Restoran tapılmadı.</td></tr>'}</tbody></table></div>`;
+ $('ownerRestaurantList').innerHTML=table;$('ownerRestaurantsFull').innerHTML=table;
+}
+function renderOwnerAnalytics(){
+ const total=ownerCache.reviews.length;
+ const byRest=ownerCache.restaurants.map(r=>({name:r.name,total:ownerCache.reviews.filter(x=>x.restaurant_id===r.id).length,approved:ownerCache.reviews.filter(x=>x.restaurant_id===r.id&&x.moderation_status==='approved').length}));
+ $('ownerAnalyticsFull').innerHTML=`<div class="owner-analytics-kpis"><div><small>Ümumi rəylər</small><b>${total}</b></div><div><small>Orta qiymət</small><b>${total?(ownerCache.reviews.reduce((s,r)=>s+(Number(r.rating)||0),0)/total).toFixed(1):'—'}</b></div><div><small>Restoran sayı</small><b>${ownerCache.restaurants.length}</b></div></div>`;
+ $('ownerAnalyticsByRestaurant').innerHTML='<h3>Restoranlar üzrə göstəricilər</h3>'+byRest.map(x=>`<div class="owner-sub-row"><span>${esc(x.name)}</span><b>${x.total} rəy · ${x.approved} təsdiq</b></div>`).join('');
+}
+async function loadOwnerDashboard(){
+ const list=$('ownerRestaurantList');list.textContent='Məlumatlar yüklənir...';
+ try{
+  const {data:{user:ownerUser}}=await db.auth.getUser();
+  $('ownerEmail').textContent=ownerUser?.email||'Platforma sahibi';
+  $('ownerSettingsEmail').textContent=ownerUser?.email||'—';
+  const [rr,fr,pr,sr,payr]=await Promise.all([
+   db.from('restaurants').select('id,name,slug,is_active,image_url,approval_status').order('name'),
+   db.from('feedback').select('id,restaurant_id,kind,message,moderation_status,created_at,rating,customer_name').order('created_at',{ascending:false}),
+   db.from('profiles').select('id,role,restaurant_id').in('role',['restaurant_manager','restaurant_admin']),
+   db.from('restaurant_subscriptions').select('*').order('created_at',{ascending:false}),
+   db.from('subscription_payments').select('*').order('created_at',{ascending:false}).limit(100)
+  ]);
+  if(rr.error)throw rr.error;if(fr.error)throw fr.error;
+  ownerCache={restaurants:rr.data||[],reviews:fr.data||[],managers:pr.error?[]:(pr.data||[]),subscriptions:sr.error?[]:(sr.data||[])};
+  const restaurants=ownerCache.restaurants,reviews=ownerCache.reviews,managers=ownerCache.managers;
+  const total=reviews.length,approved=reviews.filter(x=>x.moderation_status==='approved').length,pending=reviews.filter(x=>x.moderation_status==='pending').length,rejected=reviews.filter(x=>x.moderation_status==='rejected').length,active=restaurants.filter(x=>x.is_active).length;
+  [['ownRestaurants',active],['ownManagers',pr.error?'—':managers.length],['ownTotal',total],['ownApproved',approved],['ownPending',pending],['ownRejected',rejected]].forEach(([id,v])=>$(id).textContent=v);
+  $('ownerDonutTotal').textContent=total;
+  const cats=[['Təşəkkür',reviews.filter(x=>x.kind==='Təşəkkür').length,'#18b86c'],['Təklif',reviews.filter(x=>x.kind==='Təklif').length,'#1683ef'],['Şikayət',reviews.filter(x=>x.kind==='Şikayət').length,'#f14c50']];
+  let deg=0;const stops=cats.map(c=>{const pct=total?c[1]/total*100:0;const s=`${c[2]} ${deg}% ${deg+pct}%`;deg+=pct;return s});
+  $('ownerDonut').style.background=total?`conic-gradient(${stops.join(',')})`:'#e8eeee';
+  $('ownerLegend').innerHTML=cats.map(c=>`<div><i style="background:${c[2]}"></i>${c[0]} — ${c[1]} (${total?Math.round(c[1]/total*100):0}%)</div>`).join('');
+  const days=Number($('ownerPeriod')?.value||30),bins=Array(7).fill(0),now=Date.now();
+  reviews.forEach(r=>{const age=(now-new Date(r.created_at).getTime())/86400000;if(age>=0&&age<=days){const idx=Math.min(6,Math.floor((days-age)/days*7));bins[idx]++}});
+  const max=Math.max(1,...bins),pts=bins.map((v,i)=>`${35+i*48},${145-(v/max)*105}`).join(' ');
+  $('ownerTrend').innerHTML=`<svg viewBox="0 0 340 180" role="img" aria-label="Rəy dinamikası son ${days} gün"><g stroke="#e8edef"><path d="M30 40H330M30 75H330M30 110H330M30 145H330"/></g><polygon points="35,145 ${pts} 323,145" fill="#bdebd4" opacity=".55"/><polyline points="${pts}" fill="none" stroke="#12a35e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${bins.map((v,i)=>`<circle cx="${35+i*48}" cy="${145-(v/max)*105}" r="3.5" fill="#fff" stroke="#0c9d59" stroke-width="2"/>`).join('')}<g fill="#52636b" font-size="10"><text x="28" y="168">${days} gün əvvəl</text><text x="285" y="168">Bu gün</text></g></svg>`;
+  renderOwnerRestaurants();renderOwnerManagers();renderOwnerReviews();renderOwnerAnalytics();
+  if(pr.error)$('ownerManagersFull').innerHTML=`Menecer məlumatlarına giriş icazəsi yoxdur: ${esc(pr.error.message)}`;
+  const subs=ownerCache.subscriptions;
+  const paymentRows=payr.error?[]:(payr.data||[]);
+  $('ownerSubscriptions').innerHTML=`<div class="owner-sub-row"><span>Abunəlik qeydləri</span><b>${subs.length}</b></div><div class="owner-sub-row"><span>Aktiv planlar</span><b>${subs.filter(x=>x.status==='active').length}</b></div><div class="owner-sub-row"><span>Pilot planlar</span><b>${subs.filter(x=>x.status==='trial').length}</b></div>`;
+  $('ownerSubscriptionsFull').innerHTML=sr.error?`<p class="owner-note">Abunəlik cədvəli hələ qurulmayıb. Əvvəl setup.sql icra edilməlidir. (${esc(sr.error.message)})</p>`:`<div class="owner-subscription-scroll"><table class="owner-subscription-table"><thead><tr><th>Restoran</th><th>Plan</th><th>Aylıq qiymət</th><th>Status</th><th>Növbəti tarix</th></tr></thead><tbody>${subs.map(s=>`<tr><td>${esc(restaurants.find(r=>r.id===s.restaurant_id)?.name||'—')}</td><td>${esc(s.plan_name)}</td><td>${Number(s.monthly_price).toFixed(2)} ${esc(s.currency)}</td><td>${esc(s.status)}</td><td>${s.next_billing_at?new Date(s.next_billing_at).toLocaleDateString('az-AZ'):'—'}</td></tr>`).join('')||'<tr><td colspan="5">Hələ abunəlik qeydi yoxdur.</td></tr>'}</tbody></table></div>`;
+  $('ownerPaymentHistory').innerHTML=payr.error?`<p class="owner-note">Ödəniş tarixçəsi hələ qurulmayıb. ${esc(payr.error.message)}</p>`:`<div class="owner-subscription-scroll"><table class="owner-subscription-table"><thead><tr><th>Tarix</th><th>Restoran</th><th>Məbləğ</th><th>Status</th><th>Provayder</th></tr></thead><tbody>${paymentRows.map(p=>`<tr><td>${new Date(p.created_at).toLocaleDateString('az-AZ')}</td><td>${esc(restaurants.find(r=>r.id===p.restaurant_id)?.name||'—')}</td><td>${Number(p.amount).toFixed(2)} ${esc(p.currency)}</td><td>${esc(p.status)}</td><td>${esc(p.provider||'—')}</td></tr>`).join('')||'<tr><td colspan="5">Hələ ödəniş qeydi yoxdur.</td></tr>'}</tbody></table></div>`;
+  const recent=reviews.slice(0,4);
+  $('ownerRecentReviews').innerHTML=recent.length?recent.map(r=>`<div class="owner-review-row"><span class="owner-review-icon">${r.kind==='Təşəkkür'?'☺':r.kind==='Şikayət'?'☹':'☼'}</span><div><b>${esc(r.kind||'Rəy')}</b><small>${esc((r.message||'').slice(0,75))}</small></div><span class="owner-stars">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</span></div>`).join(''):'<div class="owner-empty">Hələ rəy yoxdur.</div>';
+  $('ownerNoticeCount').textContent=pending;$('ownerBellCount').textContent=pending;
+  const pendingRows=reviews.filter(r=>r.moderation_status==='pending').slice(0,30);
+  $('ownerNotificationsFull').innerHTML=pendingRows.length?`<div class="owner-notice">Diqqət: <b>${pending}</b> rəy təsdiq gözləyir.</div>`+pendingRows.map(r=>`<article class="owner-notification-item"><div><b>${esc(r.kind||'Rəy')} · ${esc(restaurants.find(x=>x.id===r.restaurant_id)?.name||'Restoran')}</b><p>${esc((r.message||'').slice(0,160))}</p><small>${r.created_at?new Date(r.created_at).toLocaleString(currentLang==='en'?'en-US':currentLang==='ru'?'ru-RU':'az-AZ'):''}</small></div><span class="owner-pill wait">Gözləyir</span></article>`).join(''):'<div class="owner-empty">Gözləyən rəy yoxdur.</div>';
+ }catch(ex){list.innerHTML=`<div class="owner-empty">Məlumat yüklənmədi: ${esc(ex.message)}</div>`;return false}
+ return true;
+}
+
+
+function activateOwnerSection(name){
+ document.querySelectorAll('.owner-side-nav button').forEach(b=>b.classList.toggle('selected',b.dataset.ownerSection===name));
+ document.querySelectorAll('.owner-section').forEach(s=>s.classList.remove('active'));
+ const id=name==='overview'?'ownerOverview':'owner'+name.charAt(0).toUpperCase()+name.slice(1)+'Section';
+ const target=$(id); if(target) target.classList.add('active');
+ const titles={overview:'Platforma sahibi paneli',restaurants:'Restoranlar',managers:'Menecerlər',subscriptions:'Abunəliklər',reviews:'Bütün rəylər',analytics:'Statistika',notifications:'Bildirişlər',settings:'Sistem ayarları'};
+ $('ownerPageTitle').textContent=titles[name]||'Platforma sahibi paneli';
+ document.querySelectorAll('[data-owner-bottom]').forEach(b=>b.classList.toggle('active',b.dataset.ownerBottom===name));
+ $('ownerBottomMoreMenu').hidden=true;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-owner-section]').forEach(btn=>btn.addEventListener('click',()=>activateOwnerSection(btn.dataset.ownerSection)));
+$('ownerBellButton').addEventListener('click',()=>activateOwnerSection('notifications'));
+document.querySelectorAll('[data-owner-bottom]').forEach(btn=>btn.addEventListener('click',()=>activateOwnerSection(btn.dataset.ownerBottom)));
+$('ownerBottomMore').addEventListener('click',()=>{$('ownerBottomMoreMenu').hidden=!$('ownerBottomMoreMenu').hidden;});
+$('ownerBottomLogout').addEventListener('click',handleLogout);
+document.addEventListener('click',e=>{if(!e.target.closest('#ownerBottomMore')&&!e.target.closest('#ownerBottomMoreMenu'))$('ownerBottomMoreMenu').hidden=true;});
+
+async function refreshOwnerPanel(){
+ const btn=$('ownerRefresh');btn.disabled=true;btn.classList.add('is-loading');btn.textContent='…';
+ const toast=$('ownerActionToast');toast.textContent='Məlumatlar yenilənir…';toast.classList.add('show');
+ try{
+  const ok=await loadOwnerDashboard();
+  toast.textContent=ok?'Məlumatlar yeniləndi':'Yeniləmə alınmadı. Bölmədəki xəta mesajına baxın.';
+ }catch(ex){toast.textContent='Yeniləmə alınmadı: '+(ex.message||'Xəta');}
+ finally{btn.disabled=false;btn.classList.remove('is-loading');btn.textContent='↻';setTimeout(()=>toast.classList.remove('show'),2400);}
+}
+$('ownerRefresh').addEventListener('click',refreshOwnerPanel);
+$('ownerSettingsRefresh').addEventListener('click',refreshOwnerPanel);
+
+$('ownerSettingsLogout').onclick=handleLogout;
+$('ownerPeriod').addEventListener('change',loadOwnerDashboard);
+['ownerReviewSearch','ownerReviewStatus','ownerReviewKind'].forEach(id=>$(id).addEventListener('input',renderOwnerReviews));
+$('ownerRestaurantSearch').addEventListener('input',renderOwnerRestaurants);
+document.addEventListener('click',async e=>{
+ const approve=e.target.closest('.owner-approve-restaurant');
+ const reject=e.target.closest('.owner-reject-restaurant');
+ const toggle=e.target.closest('.owner-toggle-restaurant');
+ const b=approve||reject||toggle;if(!b)return;
+ b.disabled=true;
+ try{
+  let query=db.from('restaurants').update(
+   approve?{approval_status:'approved',is_active:true}:
+   reject?{approval_status:'rejected',is_active:false}:
+   {is_active:!(toggle.dataset.active==='true')}
+  ).eq('id',b.dataset.id);
+  const {error}=await query;if(error)throw error;
+  await loadOwnerDashboard();
+ }catch(ex){alert('Restoran statusu dəyişdirilmədi: '+ex.message);b.disabled=false;}
+});
+$('ownerManagerSearch').addEventListener('input',renderOwnerManagers);
+
+
+$('ownerInviteManager').onclick=()=>{const sel=$('ownerManagerRestaurant');sel.innerHTML=ownerCache.restaurants.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');$('ownerManagerFormError').textContent='';$('ownerManagerModal').hidden=false};
+$('ownerCancelManager').onclick=()=>$('ownerManagerModal').hidden=true;
+$('ownerManagerModal').addEventListener('click',e=>{if(e.target.id==='ownerManagerModal')e.currentTarget.hidden=true});
+$('ownerManagerForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('ownerSendManagerInvite');btn.disabled=true;btn.textContent='Göndərilir...';$('ownerManagerFormError').textContent='';try{const {data,error}=await db.functions.invoke('invite-manager',{body:{email:$('ownerManagerEmail').value.trim(),restaurant_id:$('ownerManagerRestaurant').value,role:$('ownerManagerRole').value}});if(error)throw error;if(data?.error)throw new Error(data.error);$('ownerManagerModal').hidden=true;$('ownerManagerForm').reset();await loadOwnerDashboard();alert('Dəvət e-poçtla göndərildi.')}catch(ex){$('ownerManagerFormError').textContent='Dəvət göndərilmədi: '+(ex.message||'Xəta')}finally{btn.disabled=false;btn.textContent='Dəvət göndər'}});
+$('ownerAddSubscription').onclick=()=>{const sel=$('ownerSubscriptionRestaurant');sel.innerHTML=ownerCache.restaurants.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');$('ownerSubscriptionFormError').textContent='';$('ownerSubscriptionModal').hidden=false};
+$('ownerCancelSubscription').onclick=()=>$('ownerSubscriptionModal').hidden=true;
+$('ownerSubscriptionModal').addEventListener('click',e=>{if(e.target.id==='ownerSubscriptionModal')e.currentTarget.hidden=true});
+$('ownerSubscriptionForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('ownerSaveSubscription');btn.disabled=true;btn.textContent='Saxlanır...';$('ownerSubscriptionFormError').textContent='';try{const payload={restaurant_id:$('ownerSubscriptionRestaurant').value,plan_name:$('ownerPlanName').value.trim(),monthly_price:Number($('ownerPlanPrice').value),status:$('ownerPlanStatus').value,next_billing_at:$('ownerNextBilling').value?new Date($('ownerNextBilling').value+'T00:00:00').toISOString():null};const {error}=await db.from('restaurant_subscriptions').upsert(payload,{onConflict:'restaurant_id'});if(error)throw error;$('ownerSubscriptionModal').hidden=true;$('ownerSubscriptionForm').reset();await loadOwnerDashboard();alert('Abunəlik qeydi saxlanıldı. Bu, kart ödənişi deyil.')}catch(ex){$('ownerSubscriptionFormError').textContent='Saxlanmadı: '+ex.message}finally{btn.disabled=false;btn.textContent='Yadda saxla'}});
+
+$('ownerAddRestaurant').onclick=()=>{$('ownerRestaurantFormError').textContent='';$('ownerRestaurantModal').hidden=false};
+$('ownerCancelRestaurant').onclick=()=>{$('ownerRestaurantModal').hidden=true};
+$('ownerRestaurantModal').addEventListener('click',e=>{if(e.target.id==='ownerRestaurantModal')e.currentTarget.hidden=true});
+$('ownerRestaurantForm').addEventListener('submit',async e=>{
+ e.preventDefault();const name=$('ownerNewRestaurantName').value.trim(),slug=$('ownerNewRestaurantSlug').value.trim().toLowerCase().replace(/\s+/g,'-');
+ const btn=$('ownerSaveRestaurant');btn.disabled=true;btn.textContent='Yadda saxlanır...';$('ownerRestaurantFormError').textContent='';
+ try{const {error}=await db.from('restaurants').insert({name,slug,is_active:false,approval_status:'pending'});if(error)throw error;
+  $('ownerRestaurantForm').reset();$('ownerRestaurantModal').hidden=true;await loadOwnerDashboard();alert('Restoran əlavə edildi və yoxlama gözləyir. Təsdiqlədikdən sonra aktiv olacaq.');
+ }catch(ex){$('ownerRestaurantFormError').textContent='Əlavə etmək mümkün olmadı: '+ex.message}
+ finally{btn.disabled=false;btn.textContent='Yadda saxla'}
+});
+
+document.addEventListener('change', async (e) => {
+
+  const input = e.target.closest('.restaurant-image-upload');
+  if (!input) return;
+
+  const file = input.files[0];
+  const id = input.dataset.id;
+  if (!file || !id) return;
+
+  const ext = file.name.split('.').pop();
+  const path = `${id}/${Date.now()}.${ext}`;
+
+  const { error: uploadError } = await db.storage
+    .from('restaurant-images')
+    .upload(path, file);
+
+  if (uploadError) {
+    alert('Şəkil yüklənmədi: ' + uploadError.message);
+    return;
+  }
+
+  const { data } = db.storage
+    .from('restaurant-images')
+    .getPublicUrl(path);
+
+  const { error } = await db.from('restaurants')
+    .update({ image_url: data.publicUrl })
+    .eq('id', id);
+
+  if (error) {
+    alert('Yadda saxlanmadı: ' + error.message);
+    return;
+  }
+
+  alert('Restoran şəkli uğurla yeniləndi!');
+  await loadOwnerDashboard();
+});
+
+let currentLang='az';
+const translations={
+ az:{brandSub:'Müştəri Rəyləri və Təklif Sistemi',login:'Giriş',restaurantTitle:'Cıdır düzü Restoran',heroSub:'Rəyiniz bizim üçün dəyərlidir!',feature1:'Ləzzətli<br>Mətbəx',feature2:'Keyfiyyətli<br>Xidmət',feature3:'Sizin<br>Rəyiniz',feature4:'Daimi<br>İnkişaf',feedbackTitle:'Rəyinizi bildirin',feedbackIntro:'Təcrübənizi bizimlə paylaşın və xidmətin daha da yaxşılaşmasına kömək edin.',thanks:'Təşəkkür',thanksDesc:'Bəyəndiyiniz məqamları paylaşın',suggest:'Təklif',suggestDesc:'Yaxşılaşma üçün fikirlərinizi bildirin',complaint:'Şikayət',complaintDesc:'Narazı qaldığınız halları qeyd edin',giveFeedback:'Rəy bildirmək',moderationNote:'Müraciətiniz administrator tərəfindən yoxlanılacaq.',yourReview:'Rəyiniz',rating:'Qiymətləndirməniz',chooseRating:'Ulduz seçin',nameOptional:'Adınız (istəyə bağlı)',phoneOptional:'Telefon nömrəsi (istəyə bağlı)',visibility:'Rəy kimlərə görünsün?',private:'Yalnız restorana (məxfi)',public:'Hamıya açıq (administrator yoxladıqdan sonra)',consent:'Məlumatlarımın rəyimin cavablandırılması üçün işlənməsinə razıyam.',submitReview:'Rəyi göndər',submitOk:'Rəyiniz göndərildi. Təşəkkür edirik!',totalReviews:'Ümumi rəy',approved:'Təsdiqlənmiş',pending:'Gözləyən',latestReviews:'Son rəylər',seeAll:'Hamısına bax →',home:'Əsas səhifə',reviews:'Rəylər',giveShort:'Rəy bildir',statistics:'Statistika',about:'Haqqında',language:'Dil seçimi',loginOptions:'Giriş seçimi',managerLogin:'Menecer girişi',ownerLogin:'Platforma sahibi girişi',notifications:'Bildirişlər',noNotifications:'Hazırda yeni bildiriş yoxdur.',close:'Bağla',messagePlaceholder:'Fikrinizi yazın...',namePlaceholder:'Anonim göndərmək üçün boş saxlayın',phonePlaceholder:'Məsələn, +994...',like:'Bəyən',dislike:'Bəyənmədim',officialReplies:'Rəsmi cavablar',guestIdeas:'Qonaqların fikirləri',guestIdeasDesc:'Rəyləri oxuyun və restoranın cavabları ilə tanış olun.',customerReviews:'Müştəri rəyləri',loadingReviews:'Rəylər yüklənir...',noPublicReviews:'Hələ açıq təsdiqlənmiş rəy yoxdur.',noPublicReplies:'Hələ açıq rəsmi menecer cavabı yoxdur.',reviewsLoadError:'Rəyləri yükləmək mümkün olmadı:',anonymous:'Anonim',officialReply:'Rəsmi cavab',manager:'Menecer'},
+ en:{brandSub:'Customer Reviews and Suggestions',login:'Login',restaurantTitle:'Cıdır düzü Restaurant',heroSub:'Your opinion matters to us!',feature1:'Delicious<br>Cuisine',feature2:'Quality<br>Service',feature3:'Your<br>Feedback',feature4:'Continuous<br>Improvement',feedbackTitle:'Share your feedback',feedbackIntro:'Share your experience and help us improve our service.',thanks:'Thank you',thanksDesc:'Share what you liked',suggest:'Suggestion',suggestDesc:'Tell us how we can improve',complaint:'Complaint',complaintDesc:'Tell us what went wrong',giveFeedback:'Give feedback',moderationNote:'Your message will be reviewed by an administrator.',yourReview:'Your review',rating:'Your rating',chooseRating:'Choose stars',nameOptional:'Your name (optional)',phoneOptional:'Phone number (optional)',visibility:'Who can see your review?',private:'Restaurant only (private)',public:'Public (after administrator review)',consent:'I agree to the use of my information to respond to my review.',submitReview:'Submit review',submitOk:'Your review has been sent. Thank you!',totalReviews:'Total reviews',approved:'Approved',pending:'Pending',latestReviews:'Latest reviews',seeAll:'See all →',home:'Home',reviews:'Reviews',giveShort:'Feedback',statistics:'Statistics',about:'About',language:'Language',loginOptions:'Choose login',managerLogin:'Manager login',ownerLogin:'Platform owner login',notifications:'Notifications',noNotifications:'There are no new notifications.',close:'Close',messagePlaceholder:'Write your feedback...',namePlaceholder:'Leave blank to submit anonymously',phonePlaceholder:'For example, +994...',like:'Like',dislike:'Dislike',officialReplies:'Official replies',guestIdeas:'Guest feedback',guestIdeasDesc:'Read reviews and discover the restaurant’s responses.',customerReviews:'Customer reviews',loadingReviews:'Loading reviews...',noPublicReviews:'There are no public approved reviews yet.',noPublicReplies:'There are no public manager replies yet.',reviewsLoadError:'Could not load reviews:',anonymous:'Anonymous',officialReply:'Official reply',manager:'Manager'},
+ ru:{brandSub:'Отзывы клиентов и предложения',login:'Вход',restaurantTitle:'Ресторан Cıdır düzü',heroSub:'Ваше мнение важно для нас!',feature1:'Вкусная<br>кухня',feature2:'Качественный<br>сервис',feature3:'Ваше<br>мнение',feature4:'Постоянное<br>развитие',feedbackTitle:'Оставьте отзыв',feedbackIntro:'Поделитесь впечатлениями и помогите нам стать лучше.',thanks:'Благодарность',thanksDesc:'Расскажите, что вам понравилось',suggest:'Предложение',suggestDesc:'Поделитесь идеями улучшения',complaint:'Жалоба',complaintDesc:'Сообщите, что вас не устроило',giveFeedback:'Оставить отзыв',moderationNote:'Ваше обращение проверит администратор.',yourReview:'Ваш отзыв',rating:'Ваша оценка',chooseRating:'Выберите звёзды',nameOptional:'Ваше имя (необязательно)',phoneOptional:'Телефон (необязательно)',visibility:'Кто может видеть отзыв?',private:'Только ресторану (конфиденциально)',public:'Публично (после проверки администратором)',consent:'Я согласен на использование данных для ответа на мой отзыв.',submitReview:'Отправить отзыв',submitOk:'Ваш отзыв отправлен. Спасибо!',totalReviews:'Всего отзывов',approved:'Одобрено',pending:'Ожидают',latestReviews:'Последние отзывы',seeAll:'Все отзывы →',home:'Главная',reviews:'Отзывы',giveShort:'Отзыв',statistics:'Статистика',about:'О нас',language:'Выбор языка',loginOptions:'Выберите вход',managerLogin:'Вход менеджера',ownerLogin:'Вход владельца платформы',notifications:'Уведомления',noNotifications:'Новых уведомлений нет.',close:'Закрыть',messagePlaceholder:'Напишите ваш отзыв...',namePlaceholder:'Оставьте пустым для анонимного отзыва',phonePlaceholder:'Например, +994...',like:'Нравится',dislike:'Не нравится',officialReplies:'Официальные ответы',guestIdeas:'Мнения гостей',guestIdeasDesc:'Читайте отзывы и знакомьтесь с ответами ресторана.',customerReviews:'Отзывы клиентов',loadingReviews:'Загрузка отзывов...',noPublicReviews:'Пока нет открытых одобренных отзывов.',noPublicReplies:'Пока нет официальных ответов менеджера.',reviewsLoadError:'Не удалось загрузить отзывы:',anonymous:'Аноним',officialReply:'Официальный ответ',manager:'Менеджер'}
+};
+function tr(key){return translations[currentLang]?.[key]||translations.az[key]||key}
+function kindLabel(kind){if(kind==='Təşəkkür')return tr('thanks');if(kind==='Təklif')return tr('suggest');if(kind==='Şikayət')return tr('complaint');return kind}
+function applyLanguage(lang){
+ currentLang=translations[lang]?lang:'az';
+ document.documentElement.lang=currentLang;
+ try{localStorage.setItem('restofeedback_language',currentLang)}catch(e){}
+ document.querySelectorAll('[data-lang]').forEach(b=>{
+   const active=b.dataset.lang===currentLang;
+   b.classList.toggle('selected-lang',active);
+   b.setAttribute('aria-pressed',active?'true':'false');
+ });
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const v=tr(el.dataset.i18n);if(v)el.innerHTML=v});
+ document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));
+ if($('kind')){$('kind').value=kindEnglishToAzeri($('kind').value); }
+ loadPublicReviews();
+}
+function kindEnglishToAzeri(v){return v}
+
+const loginPasswordToggle=$('toggleLoginPassword');
+if(loginPasswordToggle){
+  loginPasswordToggle.addEventListener('click',()=>{
+    const field=$('password');
+    const showing=field.type==='password';
+    field.type=showing?'text':'password';
+    loginPasswordToggle.innerHTML=showing
+      ? '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+      : '<svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-4 4.7M6.2 6.3C3.5 8.1 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+    loginPasswordToggle.setAttribute('aria-pressed',showing?'true':'false');
+    loginPasswordToggle.setAttribute('aria-label',showing?'Şifrəni gizlət':'Şifrəni göstər');
+    loginPasswordToggle.title=showing?'Şifrəni gizlət':'Şifrəni göstər';
+  });
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+ applyLanguage(b.dataset.lang);
+ $('menuBackdrop').classList.remove('open');
+});
+$('menuBackdrop').addEventListener('click',e=>{if(e.target===$('menuBackdrop'))$('menuBackdrop').classList.remove('open')});
+const closeLanguage=$('closeLanguage');if(closeLanguage)closeLanguage.onclick=()=>$('menuBackdrop').classList.remove('open');
+function updateRatingStars(){document.querySelectorAll('#ratingStars button').forEach(b=>b.classList.toggle('selected',Number(b.dataset.rating)<=selectedRating));$('ratingLabel').textContent=selectedRating?`${selectedRating}/5` : tr('chooseRating')}
+document.querySelectorAll('#ratingStars button').forEach(b=>b.addEventListener('click',()=>{selectedRating=Number(b.dataset.rating);updateRatingStars()}));
+document.querySelectorAll('.category-card').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.category-card').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $('kind').value=b.dataset.kind;
+  const privateChoice=document.querySelector('input[name="visibility"][value="Məxfi"]');
+  const publicChoice=document.querySelector('input[name="visibility"][value="Açıq"]');
+  if(b.dataset.kind==='Təşəkkür'){
+    publicChoice.checked=true;
+    privateChoice.disabled=true;
+  }else{
+    privateChoice.disabled=false;
+    privateChoice.checked=true;
+  }
+}));
+const initialPrivate=document.querySelector('input[name="visibility"][value="Məxfi"]');
+if(initialPrivate) initialPrivate.disabled=true;
+function focusForm(){
+  setActiveNav($('bottomGive'));
+  $('message').scrollIntoView({behavior:'smooth',block:'center'});
+  $('message').focus({preventScroll:true});
+}
+function setActiveNav(button){
+  document.querySelectorAll('.bottom-nav .nav-item').forEach(b=>b.classList.toggle('active',b===button && !b.classList.contains('nav-center')));
+}
+function goToSection(button, sectionId){
+  setActiveNav(button);
+  publicReviewMode='all';
+  $('publicReviewList').classList.remove('replies-only');
+  if(sectionId==='customer') window.scrollTo({top:0,behavior:'smooth'});
+  else $(sectionId).scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('focusFeedback').onclick=focusForm;
+$('bottomGive').onclick=focusForm;
+const homeNav=document.querySelector('.bottom-nav [data-scroll="customer"]');
+const reviewsNav=document.querySelector('.bottom-nav [data-scroll="publicReviews"]');
+homeNav.onclick=()=>goToSection(homeNav,'customer');
+reviewsNav.onclick=()=>goToSection(reviewsNav,'publicReviews');
+$('officialRepliesBtn').onclick=()=>{
+  publicReviewMode='replies';
+  setActiveNav($('officialRepliesBtn'));
+  loadPublicReviews();
+  $('publicReviews').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('allReviewsBtn').onclick=()=>{
+  publicReviewMode='all';
+  setActiveNav(reviewsNav);
+  loadPublicReviews();
+  $('publicReviews').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('aboutBtn').onclick=()=>{
+  setActiveNav($('aboutBtn'));
+  alert(currentLang==='en'?'RestoFeedback — Customer feedback platform':currentLang==='ru'?'RestoFeedback — платформа отзывов клиентов':'RestoFeedback — Müştəri rəy və təklif platforması');
+};
+let savedLanguage='az';
+try{savedLanguage=localStorage.getItem('restofeedback_language')||'az'}catch(e){}
+applyLanguage(savedLanguage);updateRatingStars();
+
+  async function restoreLoginSession() {
+  if (!db) init();
+  if (!db) return;
+
+  const { data: { session }, error } = await db.auth.getSession();
+  if (error || !session) return;
+
+  const { data: p, error: pe } = await db
+    .from('profiles')
+    .select('role,restaurant_id')
+    .eq('id', session.user.id)
+    .single();
+
+  if (pe || !p) return;
+
+  if (p.role === 'platform_admin') {
+    show('ownerDashboard');
+    await loadOwnerDashboard();
+    return;
+  }
+
+  if (['restaurant_manager', 'restaurant_admin'].includes(p.role)) {
+    try { await getRestaurantById(p.restaurant_id); } catch (e) { console.warn('Menecer restoran konteksti yüklənmədi:', e.message); return; }
+
+    $('staffEmail').textContent = session.user.email;
+    show('dashboard');
+    await loadFeedback();
+  }
+}
+restoreLoginSession();
+</script><!-- Release: consolidated owner dashboard. Subscription records are not card charging; payment provider integration requires merchant credentials and server webhook. -->
+<script>
+(function(){
+ const modalIds=['ownerRestaurantModal','ownerManagerModal','ownerSubscriptionModal'];
+ function syncModalLock(){
+   const open=modalIds.some(id=>{const el=document.getElementById(id);return el&&!el.hidden});
+   document.documentElement.classList.toggle('owner-modal-open',open);
+   document.body.classList.toggle('owner-modal-open',open);
+ }
+ modalIds.forEach(id=>{
+   const el=document.getElementById(id);
+   if(el)new MutationObserver(syncModalLock).observe(el,{attributes:true,attributeFilter:['hidden']});
+ });
+ document.addEventListener('touchmove',function(e){
+   if(!document.body.classList.contains('owner-modal-open'))return;
+   if(!e.target.closest('.owner-modal'))e.preventDefault();
+ },{passive:false});
+ syncModalLock();
+})();
+</script></body></html>
