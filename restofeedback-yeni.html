@@ -1029,7 +1029,7 @@ html.owner-modal-open,body.owner-modal-open{overflow:hidden!important;overscroll
 
 <header class="top">
   <div class="brand">
-    <span class="mark">♧</span>
+    <span class="mark" id="brandSimurq"></span>
     <span>RestoFeedback<small data-i18n="brandSub">Müştəri Rəyləri və Təklif Sistemi</small></span>
   </div>
   <div class="right">
@@ -2069,4 +2069,14 @@ restoreLoginSession();
  },{passive:false});
  syncModalLock();
 })();
+<script>
+const source=document.querySelector('.simurq-emblem');
+const target=document.getElementById('brandSimurq');
+if(source&&target){
+ const img=source.cloneNode(true);
+ img.className='';
+ img.style.cssText='width:100%;height:100%;object-fit:contain;padding:5px';
+ target.appendChild(img);
+}
+</script>
 </script></body></html>
